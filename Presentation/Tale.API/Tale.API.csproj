@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.33" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.31">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -20,10 +21,6 @@
     <ProjectReference Include="..\..\Core\Tale.Application\Tale.Application.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Tale.Infrastructure\Tale.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Tale.Persistence\Tale.Persistence.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Controllers\" />
   </ItemGroup>
 
 </Project>
