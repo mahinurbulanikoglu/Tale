@@ -18,6 +18,6 @@ namespace Tale.Domain.Entities
 
 		public DateTime CreatedAt { get; set; }
 
-		public ICollection<BookListItem> bookListItems { get; set; }
+		public ICollection<BookListItem> BookListItems { get; set; }
 	}
 }

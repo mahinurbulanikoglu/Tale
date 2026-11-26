@@ -16,11 +16,13 @@ namespace Tale.Persistence.Services
 	{
 		private readonly UserManager<AppUser> _userManager;
 		private readonly IJwtTokenGenerator _jwt;
+		private readonly IBookListService _lists;
 
-		public AuthService(UserManager<AppUser> userManager, IJwtTokenGenerator jwt)
+		public AuthService(UserManager<AppUser> userManager, IJwtTokenGenerator jwt, IBookListService lists)
 		{
 			_userManager = userManager;
 			_jwt = jwt;
+			_lists = lists;
 		}
 
 		public async Task<Result<AuthResponse>> RegisterAsync(RegisterRequest request)
@@ -31,8 +33,9 @@ namespace Tale.Persistence.Services
 			if (!result.Succeeded)
 			{
 				return Result<AuthResponse>.Fail(result.Errors.Select(e => e.Description));
-				// TODO: kayıt sonrası "Wants to Read" ve "Read" listelerini oluştur
+				
 			}
+			await _lists.CreateDefaultListsAsync(user.Id);
 			return Result<AuthResponse>.Ok(BuildResponse(user));
 		}
 		public async Task<Result<AuthResponse>> LoginAsync(LoginRequest request)

@@ -6,14 +6,17 @@ using System.Threading.Tasks;
 
 namespace Tale.Application.Common
 {
+	public enum ResultStatus { Success , Failed , NotFound}
 	public class Result<T>
 	{
-		public bool Succeeded { get; private set; }
+		public ResultStatus Status { get; private set; }
+		public bool Succeeded => Status == ResultStatus.Success;
 		public T? Data { get; private set; }
 		public List<string> Errors { get; private set; } = new();
 
-		public static Result<T> Ok(T data) => new() { Succeeded = true, Data = data };
-		public static Result<T> Fail(params string[] errors) => new() { Succeeded = false, Errors = errors.ToList() };
-		public static Result<T> Fail(IEnumerable<string> errors) => new() { Succeeded = false, Errors = errors.ToList() };
+		public static Result<T> Ok(T data) => new() { Status = ResultStatus.Success, Data = data };
+		public static Result<T> Fail(params string[] errors) => new() { Status = ResultStatus.Failed, Errors = errors.ToList() };
+		public static Result<T> Fail(IEnumerable<string> errors) => new() { Status = ResultStatus.Failed, Errors = errors.ToList() };
+		public static Result<T> NotFound(string error) => new() { Status = ResultStatus.NotFound, Errors = new() { error } };
 	}
 }

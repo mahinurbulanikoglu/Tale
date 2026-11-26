@@ -31,6 +31,7 @@ namespace Tale.Persistence
 				options.Password.RequireNonAlphanumeric = false;
 			}).AddEntityFrameworkStores<AppDbContext>();
 			services.AddScoped<IAuthService, AuthService>();
+			services.AddScoped<IBookListService, BookListService>();
 		}
 	}
 }

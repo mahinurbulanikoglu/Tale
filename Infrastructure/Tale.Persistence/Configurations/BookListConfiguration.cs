@@ -22,7 +22,7 @@ namespace Tale.Persistence.Configurations
 			// Domain Identity'yi bilmesin diye ilişkiyi burada kuruyoruz
 			builder.HasOne<AppUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
 
-			builder.HasMany(x => x.bookListItems).WithOne(i => i.BookList).HasForeignKey(i=> i.BookListId).OnDelete(DeleteBehavior.Cascade);
+			builder.HasMany(x => x.BookListItems).WithOne(i => i.BookList).HasForeignKey(i=> i.BookListId).OnDelete(DeleteBehavior.Cascade);
 		}
 	}
 }
