@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Tale.Application.Common
 {
-	public enum ResultStatus { Success , Failed , NotFound}
+	public enum ResultStatus { Success , Failed , NotFound , Unavailable}
 	public class Result<T>
 	{
 		public ResultStatus Status { get; private set; }
@@ -18,5 +18,6 @@ namespace Tale.Application.Common
 		public static Result<T> Fail(params string[] errors) => new() { Status = ResultStatus.Failed, Errors = errors.ToList() };
 		public static Result<T> Fail(IEnumerable<string> errors) => new() { Status = ResultStatus.Failed, Errors = errors.ToList() };
 		public static Result<T> NotFound(string error) => new() { Status = ResultStatus.NotFound, Errors = new() { error } };
+		public static Result<T> Unavailable(string error) => new() {Status = ResultStatus.Unavailable, Errors = new() { error } };
 	}
 }

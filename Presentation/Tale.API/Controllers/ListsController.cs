@@ -59,6 +59,7 @@ public class ListsController : ControllerBase
 	private IActionResult ToActionResult<T>(Result<T> result) => result.Status switch
 	{
 		ResultStatus.Success => Ok(result.Data),
+		ResultStatus.Unavailable => StatusCode(503, new { errors = result.Errors }),
 		ResultStatus.NotFound => NotFound(new { errors = result.Errors }),
 		_ => BadRequest(new { errors = result.Errors })
 	};

@@ -15,8 +15,13 @@ namespace Tale.Persistence.Services
 	public class BookListService : IBookListService
 	{
 		private readonly AppDbContext _db;
+		private readonly IBookService _bookService;
 
-		public BookListService(AppDbContext db) => _db = db;
+		public BookListService(AppDbContext db, IBookService bookService)
+		{
+			_db = db;
+			_bookService = bookService;
+		}
 		
 		public async Task CreateDefaultListsAsync(string userId)
 		{
@@ -127,35 +132,38 @@ namespace Tale.Persistence.Services
 		public async Task<Result<BookDto>> AddBookAsync(string userId, int listId, AddBookRequest request)
 		{
 			var list = await _db.BookLists.FirstOrDefaultAsync(l => l.Id == listId && l.UserId == userId);
-			if (list is null) return Result<BookDto>.Fail("Liste bulunamadı.");
+			if (list is null) return Result<BookDto>.NotFound("Liste bulunamadı.");
 
-			// Kitap yerelde yoksa oluştur (ExternalId unique)
+			// Kitap yerelde yoksa Google'dan çekip kaydet
 			var book = await _db.Books.FirstOrDefaultAsync(b => b.ExternalId == request.ExternalId);
-			if(book is null)
+			if (book is null)
 			{
+				var detail = await _bookService.GetDetailAsync(request.ExternalId);
+				if (!detail.Succeeded)
+					return detail.Status == ResultStatus.NotFound
+						? Result<BookDto>.NotFound("Kitap bulunamadı.")
+						: Result<BookDto>.Unavailable(detail.Errors.FirstOrDefault() ?? "Kitap servisine ulaşılamıyor.");
+
+				var d = detail.Data!;
 				book = new Book
 				{
-					ExternalId = request.ExternalId,
-					Title = request.Title,
-					Authors = request.Authors,
-					Description = request.Description,
-					CoverUrl = request.CoverUrl,
-					Category = request.Category,
-					PageCount = request.PageCount,
-					PublishedDate = request.PublishedDate
+					ExternalId = d.ExternalId,
+					Title = d.Title,
+					Authors = d.Authors,
+					Description = d.Description,
+					CoverUrl = d.CoverUrl,
+					Category = d.Category,
+					PageCount = d.PageCount,
+					PublishedDate = d.PublishedDate
 				};
 				_db.Books.Add(book);
-				await _db.SaveChangesAsync(); //book.Id oluşsun
+				await _db.SaveChangesAsync();   // book.Id oluşsun
 			}
-			var already = await _db.BookListItems.AnyAsync(i => i.BookListId == listId && i.BookId == book.Id);
-			if(already) return Result<BookDto>.Fail("Bu kitap zaten listede.");
 
-			var item = new BookListItem
-			{
-				BookListId = listId,
-				BookId = book.Id,
-				AddedAt = DateTime.UtcNow
-			};
+			var already = await _db.BookListItems.AnyAsync(i => i.BookListId == listId && i.BookId == book.Id);
+			if (already) return Result<BookDto>.Fail("Bu kitap zaten listede.");
+
+			var item = new BookListItem { BookListId = listId, BookId = book.Id, AddedAt = DateTime.UtcNow };
 			_db.BookListItems.Add(item);
 			await _db.SaveChangesAsync();
 

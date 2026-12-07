@@ -10,6 +10,8 @@ using Tale.Application.Interfaces;
 using Tale.Persistence.Context;
 using Tale.Persistence.Identity;
 using Tale.Persistence.Services;
+using Microsoft.Extensions.Options;
+using Tale.Application.Settings;
 
 namespace Tale.Persistence
 {
@@ -32,6 +34,7 @@ namespace Tale.Persistence
 			}).AddEntityFrameworkStores<AppDbContext>();
 			services.AddScoped<IAuthService, AuthService>();
 			services.AddScoped<IBookListService, BookListService>();
+
 		}
 	}
 }
