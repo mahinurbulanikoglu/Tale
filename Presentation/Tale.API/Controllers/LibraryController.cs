@@ -35,6 +35,15 @@ namespace Tale.API.Controllers
 		public async Task<IActionResult> GetNewReleases([FromQuery] int page = 1, [FromQuery] int pageSize = 12)
 	    => ToActionResult(await _books.GetNewReleasesAsync(page, pageSize));
 
+
+
+
+		[HttpGet("boom")]
+		public IActionResult Boom() => throw new Exception("test hatası");
+
+
+
+
 		[HttpGet("books/{externalId}")]
 		public async Task<IActionResult> GetBook(string externalId)
 			=> ToActionResult(await _books.GetDetailAsync(externalId));
