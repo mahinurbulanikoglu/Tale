@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/*
+  Tema bloğu: renkler ve fontlar yalnızca burada tanımlanır.
+  Şimdilik nötr değerler var. Elif paleti ve fontları verince burası güncellenecek.
+  Bileşenlerde sabit renk kodu kullanılmaz; bg-background, text-foreground gibi tema adları kullanılır.
+*/
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-primary: #374151;
+
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+}
