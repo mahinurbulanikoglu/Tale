@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout'
+import BookDetail from './pages/BookDetail'
 import CategoryBooks from './pages/CategoryBooks'
 import Home from './pages/Home'
 import Library from './pages/Library'
@@ -19,6 +20,7 @@ function App() {
         <Route path="/library" element={<Library />} />
         <Route path="/library/search" element={<SearchResults />} />
         <Route path="/library/category/:name" element={<CategoryBooks />} />
+        <Route path="/books/:externalId" element={<BookDetail />} />
         <Route path="/my-books" element={<MyBooks />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery, type InfiniteData } from '@tanstack/react-query'
-import { getBooksByCategory, getCategories, getNewReleases, getPopular, searchBooks } from '../api/library'
+import { getBook, getBooksByCategory, getCategories, getNewReleases, getPopular, searchBooks } from '../api/library'
 import type { BookInfo, PagedResult } from '../api/types'
 
 // Hook: "use" ile başlayan, bileşenlerde çağrılan yeniden kullanılabilir fonksiyon.
@@ -25,6 +25,13 @@ export function useNewReleases() {
   return useQuery({
     queryKey: ['library', 'new-releases'],
     queryFn: () => getNewReleases(),
+  })
+}
+
+export function useBook(externalId: string) {
+  return useQuery({
+    queryKey: ['library', 'book', externalId],
+    queryFn: () => getBook(externalId),
   })
 }
 
