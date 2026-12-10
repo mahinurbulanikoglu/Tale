@@ -1,15 +1,20 @@
 import BookShelf from '../components/BookShelf'
 import CategoryRow from '../components/CategoryRow'
+import SearchBar from '../components/SearchBar'
 import { useNewReleases, usePopular } from '../hooks/useLibrary'
 
-// Library sayfası. Arama sonraki adımda eklenecek.
+// Library sayfası: arama, kategoriler, Popular ve New Releases rafları.
 function Library() {
   const popular = usePopular()
   const newReleases = useNewReleases()
 
   return (
     <div>
-      <h1 className="text-3xl font-semibold">Library</h1>
+      <section className="pt-6">
+        <h1 className="text-4xl leading-tight font-semibold md:text-5xl">Find your next story</h1>
+        <p className="mt-2.5 mb-6 text-lg">Search by title or author, or wander through the shelves below.</p>
+        <SearchBar />
+      </section>
 
       <CategoryRow />
 

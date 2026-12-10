@@ -44,19 +44,25 @@
   --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
 }
 
-/* Temel stiller: metinler muted, başlıklar Fraunces + espresso. */
-body {
-  @apply bg-background text-muted font-sans antialiased;
-}
+/*
+  Temel stiller @layer base içinde: böylece bileşenlerdeki Tailwind sınıfları
+  (ör. açılış ekranında text-surface) bunları ezebilir. Katmansız yazılsalardı her zaman kazanırlardı.
+*/
+@layer base {
+  /* Metinler muted, başlıklar Fraunces + espresso. */
+  body {
+    @apply bg-background text-muted font-sans antialiased;
+  }
 
-h1,
-h2,
-h3,
-h4 {
-  @apply font-serif text-foreground;
-}
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-foreground;
+  }
 
-/* Klavye ile gezerken görünen odak halkası (fareyle tıklayınca görünmez). */
-:focus-visible {
-  @apply outline-2 outline-offset-2 outline-primary;
+  /* Klavye ile gezerken görünen odak halkası (fareyle tıklayınca görünmez). */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
 }
