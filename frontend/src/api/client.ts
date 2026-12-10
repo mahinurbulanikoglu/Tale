@@ -1,3 +1,4 @@
+import { translateError } from './errorMessages'
 import type { ApiErrorBody } from './types'
 
 // Tüm API çağrıları bu dosyadaki apiRequest fonksiyonundan geçer.
@@ -93,7 +94,7 @@ async function readErrors(response: Response): Promise<string[]> {
 
   try {
     const body = JSON.parse(text) as Partial<ApiErrorBody>
-    if (Array.isArray(body.errors)) return body.errors
+    if (Array.isArray(body.errors)) return body.errors.map(translateError)
   } catch {
     // JSON değil; varsayılan mesaj kullanılacak.
   }
