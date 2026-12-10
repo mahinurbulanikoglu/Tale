@@ -23,6 +23,7 @@
   --color-primary-foreground: #fffaf2; /* altın üzerindeki yazı (18px kalın kullan, bkz. DESIGN.md) */
   --color-accent: #a96f48;             /* tarçın: yalnızca dekoratif detaylar */
   --color-shelf: #c9a27a;              /* raf çizgisi */
+  --color-danger: #7a2e2e;             /* form hataları (bordo, krem üzerinde ~7.9:1) */
 
   /* Göksel tonlar: yalnızca özel bölümler ve küçük detaylar */
   --color-night: #173b43; /* gece petrol mavisi */
