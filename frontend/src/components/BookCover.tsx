@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { spineColorFor } from '../lib/spine'
 
 type BookCoverProps = {
   title: string
@@ -8,17 +9,6 @@ type BookCoverProps = {
   decorative?: boolean
   /** Dışarıdan ek sınıf (ör. hover efekti). */
   className?: string
-}
-
-// Tailwind yalnızca kaynak kodda TAM yazılmış sınıf adlarını üretir.
-// `bg-spine-${n}` gibi birleştirilmiş adlar çalışmaz; bu yüzden liste halinde yazıyoruz.
-const SPINE_COLORS = ['bg-spine-1', 'bg-spine-2', 'bg-spine-3', 'bg-spine-4', 'bg-spine-5']
-
-// Aynı kitap her seferinde aynı renkte görünsün diye başlıktan sabit bir sayı üretir.
-function spineColorFor(title: string) {
-  let sum = 0
-  for (const char of title) sum += char.charCodeAt(0)
-  return SPINE_COLORS[sum % SPINE_COLORS.length]
 }
 
 /** Kitap kapağı. Resim yoksa ya da yüklenemezse bez cilt görünümlü yer tutucu gösterir. */
