@@ -35,6 +35,10 @@
   --color-spine-4: #7e5f24; /* hardal */
   --color-spine-5: #5a3a24; /* kahve */
 
+  /* Gölgeler: kahve tonlu, yumuşak (kitap kapakları) */
+  --shadow-book: 0 6px 12px rgb(57 41 31 / 0.22);
+  --shadow-book-hover: 0 10px 18px rgb(57 41 31 / 0.3);
+
   /* Fontlar: başlıklar serif, arayüz sans */
   --font-serif: "Fraunces Variable", Georgia, serif;
   --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
