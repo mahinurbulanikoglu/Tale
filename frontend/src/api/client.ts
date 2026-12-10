@@ -1,3 +1,4 @@
+import { clearSession, getToken } from '../auth/session'
 import { translateError } from './errorMessages'
 import type { ApiErrorBody } from './types'
 
@@ -5,9 +6,6 @@ import type { ApiErrorBody } from './types'
 // Adres, token ve hata işleme tek yerde olsun diye.
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL
-
-/** JWT'nin localStorage'daki anahtarı. (Üretimde daha güvenli yöntemler var; öğrenme projesi için yeterli.) */
-export const TOKEN_KEY = 'tale.token'
 
 /** API'den başarısız cevap geldiğinde fırlatılan hata. status 0 = sunucuya hiç ulaşılamadı. */
 export class ApiError extends Error {
@@ -57,7 +55,7 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     headers.set('Content-Type', 'application/json')
   }
 
-  const token = localStorage.getItem(TOKEN_KEY)
+  const token = getToken()
   if (token) {
     headers.set('Authorization', `Bearer ${token}`)
   }
@@ -71,7 +69,7 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   }
 
   if (response.status === 401) {
-    localStorage.removeItem(TOKEN_KEY)
+    clearSession()
     unauthorizedHandler?.()
   }
 

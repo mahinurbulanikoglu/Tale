@@ -18,6 +18,27 @@ export interface BookInfo {
   publishedDate: string | null // "2005" ya da "2005-06-01" gibi serbest biçim
 }
 
+/** POST /api/auth/login isteği. */
+export interface LoginRequest {
+  email: string
+  password: string
+}
+
+/** POST /api/auth/register isteği. */
+export interface RegisterRequest {
+  userName: string
+  email: string
+  password: string
+}
+
+/** Login ve Register cevabı. Register de token döndürür: kayıt olan kullanıcı giriş yapmış sayılır. */
+export interface AuthResponse {
+  token: string
+  expiresAt: string // ISO 8601, UTC
+  userName: string
+  email: string
+}
+
 /** PagedResult<T>: sayfalı liste cevabı. */
 export interface PagedResult<T> {
   items: T[]
