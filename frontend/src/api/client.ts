@@ -22,7 +22,7 @@ export class ApiError extends Error {
 }
 
 // Sunucu mesaj göndermediyse kullanıcıya gösterilecek anlaşılır metin.
-function fallbackMessage(status: number): string {
+export function fallbackMessage(status: number): string {
   switch (status) {
     case 0:
       return 'Could not reach the server. Please check your connection and try again.'
