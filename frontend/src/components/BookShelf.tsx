@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { BookInfo } from '../api/types'
 import BookCard from './BookCard'
+import EmptyState from './EmptyState'
 import ErrorMessage from './ErrorMessage'
 
 type BookShelfProps = {
@@ -34,7 +35,7 @@ function BookShelf({ title, books, isPending, error, onRetry }: BookShelfProps) 
       ) : error ? (
         <ErrorMessage error={error} onRetry={onRetry} />
       ) : !books || books.length === 0 ? (
-        <EmptyShelf />
+        <EmptyState message="No books on this shelf yet." />
       ) : (
         <ul className={ROW}>
           {books.map((book) => (
@@ -60,17 +61,6 @@ function ShelfSkeleton() {
           <div className="mt-2 h-2.5 w-1/2 rounded-sm bg-border" />
         </div>
       ))}
-    </div>
-  )
-}
-
-function EmptyShelf() {
-  return (
-    <div className="flex items-center gap-3 py-8">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" className="fill-accent">
-        <path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z" />
-      </svg>
-      <p>No books on this shelf yet.</p>
     </div>
   )
 }

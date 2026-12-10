@@ -1,11 +1,13 @@
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout'
+import CategoryBooks from './pages/CategoryBooks'
 import Home from './pages/Home'
 import Library from './pages/Library'
 import Login from './pages/Login'
 import MyBooks from './pages/MyBooks'
 import NotFound from './pages/NotFound'
 import Register from './pages/Register'
+import SearchResults from './pages/SearchResults'
 
 function App() {
   return (
@@ -15,6 +17,8 @@ function App() {
 
       <Route element={<Layout />}>
         <Route path="/library" element={<Library />} />
+        <Route path="/library/search" element={<SearchResults />} />
+        <Route path="/library/category/:name" element={<CategoryBooks />} />
         <Route path="/my-books" element={<MyBooks />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
