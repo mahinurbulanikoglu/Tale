@@ -1,8 +1,26 @@
+import { Route, Routes } from 'react-router'
+import Layout from './components/Layout'
+import Home from './pages/Home'
+import Library from './pages/Library'
+import Login from './pages/Login'
+import MyBooks from './pages/MyBooks'
+import NotFound from './pages/NotFound'
+import Register from './pages/Register'
+
 function App() {
   return (
-    <main className="min-h-screen flex items-center justify-center">
-      <h1 className="text-3xl font-bold">Tale</h1>
-    </main>
+    <Routes>
+      {/* Açılış ekranı kenardan kenara olduğu için Layout'un dar kapsayıcısının dışında. */}
+      <Route path="/" element={<Home />} />
+
+      <Route element={<Layout />}>
+        <Route path="/library" element={<Library />} />
+        <Route path="/my-books" element={<MyBooks />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   )
 }
 
