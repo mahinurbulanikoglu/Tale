@@ -5,6 +5,7 @@ import BookDetail from './pages/BookDetail'
 import CategoryBooks from './pages/CategoryBooks'
 import Home from './pages/Home'
 import Library from './pages/Library'
+import ListDetail from './pages/ListDetail'
 import Login from './pages/Login'
 import MyBooks from './pages/MyBooks'
 import NotFound from './pages/NotFound'
@@ -23,6 +24,7 @@ function App() {
         <Route path="/books/:externalId" element={<BookDetail />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/my-books" element={<MyBooks />} />
+          <Route path="/my-books/:id" element={<ListDetail />} />
         </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
