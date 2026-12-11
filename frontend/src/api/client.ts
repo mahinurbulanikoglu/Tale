@@ -32,6 +32,14 @@ export function fallbackMessage(status: number): string {
   }
 }
 
+export function describeError(error: unknown): string {
+  if (error instanceof ApiError) {
+    if (error.status === 503 || error.status === 0) return fallbackMessage(error.status)
+    return error.errors.join(' ')
+  }
+  return fallbackMessage(500)
+}
+
 let unauthorizedHandler: (() => void) | null = null
 
 export function setUnauthorizedHandler(handler: (() => void) | null) {

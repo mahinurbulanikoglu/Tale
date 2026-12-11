@@ -1,16 +1,8 @@
-import { ApiError, fallbackMessage } from '../api/client'
+import { describeError } from '../api/client'
 
 type ErrorMessageProps = {
   error: unknown
   onRetry?: () => void
-}
-
-function messageFor(error: unknown) {
-  if (error instanceof ApiError) {
-    if (error.status === 503 || error.status === 0) return fallbackMessage(error.status)
-    return error.errors.join(' ')
-  }
-  return fallbackMessage(500)
 }
 
 function ErrorMessage({ error, onRetry }: ErrorMessageProps) {
@@ -19,7 +11,7 @@ function ErrorMessage({ error, onRetry }: ErrorMessageProps) {
       role="alert"
       className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-surface p-5"
     >
-      <p>{messageFor(error)}</p>
+      <p>{describeError(error)}</p>
       {onRetry && (
         <button
           type="button"

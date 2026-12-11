@@ -31,6 +31,27 @@ export interface AuthResponse {
   email: string
 }
 
+export interface BookList {
+  id: number
+  name: string
+  isDefault: boolean
+  bookCount: number
+  createdAt: string
+}
+
+export interface ListBook extends BookInfo {
+  // Yerel veritabanı id'si: listeden çıkarırken externalId değil bu kullanılır.
+  id: number
+  addedAt: string | null
+}
+
+export interface BookListDetail {
+  id: number
+  name: string
+  isDefault: boolean
+  books: ListBook[]
+}
+
 export interface PagedResult<T> {
   items: T[]
   totalItems: number // Google'dan gelen yaklaşık sayı
