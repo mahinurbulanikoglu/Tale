@@ -36,7 +36,7 @@ namespace Tale.Persistence.Services
 		{
 			var lists = await _db.BookLists.AsNoTracking()
 				.Where(l => l.UserId == userId)
-				.OrderByDescending(l => l.IsDefault).ThenBy(l => l.CreatedAt)
+				.OrderByDescending(l => l.IsDefault).ThenBy(l => l.CreatedAt).ThenBy(l => l.Id)
 				.Select(l => new BookListDto
 				{
 					Id = l.Id,
@@ -89,7 +89,7 @@ namespace Tale.Persistence.Services
 
 
 			var exists =await _db.BookLists
-				.AnyAsync(l => l.UserId  == userId && l.Name.ToLower() == name.ToLower());
+				.AnyAsync(l => l.UserId  == userId && l.Name.ToLower() == name.ToLowerInvariant());
 			if (exists) return Result<BookListDto>.Fail("Bu isimde bir listen zaten var.");
 
 			var list = new BookList { UserId = userId, Name = name,IsDefault = false, CreatedAt = DateTime.UtcNow };
@@ -109,7 +109,7 @@ namespace Tale.Persistence.Services
 			if (list.IsDefault) return Result<BookListDto>.Fail("Varsayılan listelerin ismi değiştirilemez");
 
 			var exist =await _db.BookLists
-				.AnyAsync(l => l.UserId  == userId && l.Id != listId && l.Name.ToLower() == name.ToLower()); //şu an işlem yaptığımız listid dışında aynı isimde bir liste var mı kontrolü
+				.AnyAsync(l => l.UserId  == userId && l.Id != listId && l.Name.ToLower() == name.ToLowerInvariant()); //şu an işlem yaptığımız listid dışında aynı isimde bir liste var mı kontrolü
 			if (exist) return Result<BookListDto>.Fail("Bu isimde bir listen zaten var.");
 			list.Name = name;
 			await _db.SaveChangesAsync();

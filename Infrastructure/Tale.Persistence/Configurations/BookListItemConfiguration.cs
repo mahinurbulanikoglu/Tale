@@ -15,7 +15,7 @@ namespace Tale.Persistence.Configurations
 		{
 			builder.HasKey(x => x.Id);
 			builder.HasIndex(x => new {x.BookListId, x.BookId}).IsUnique();
-			builder.HasOne(x => x.Book).WithMany().HasForeignKey(x => x.BookId).OnDelete(DeleteBehavior.Restrict);
+			builder.HasOne(x => x.Book).WithMany(b => b.BookListItems).HasForeignKey(x => x.BookId).OnDelete(DeleteBehavior.Restrict);
 
 		}
 	}

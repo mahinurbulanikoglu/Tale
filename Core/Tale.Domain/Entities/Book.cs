@@ -14,7 +14,7 @@ namespace Tale.Domain.Entities
 
 		public string Title { get; set; } = null!;
 
-		public string Authors { get; set; } = null!;
+		public string? Authors { get; set; }
 
 		public string? Description { get; set; }
 
@@ -24,8 +24,8 @@ namespace Tale.Domain.Entities
 
 		public int? PageCount { get; set; }
 
-		public string PublishedDate { get; set; } = null!;
+		public string? PublishedDate { get; set; }
 
-		public ICollection<BookListItem> bookListItems { get; set; }
+		public ICollection<BookListItem> BookListItems { get; set; } = new List<BookListItem>();
 	}
 }

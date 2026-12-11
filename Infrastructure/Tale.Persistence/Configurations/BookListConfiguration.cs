@@ -17,7 +17,7 @@ namespace Tale.Persistence.Configurations
 			builder.HasKey(x => x.Id);
 			builder.Property(x => x.Name).IsRequired().HasMaxLength(100);
 			builder.Property(x => x.UserId).IsRequired();
-			builder.HasIndex(x => new { x.Id, x.Name }).IsUnique();
+			builder.HasIndex(x => new { x.UserId, x.Name }).IsUnique();
 
 			// Domain Identity'yi bilmesin diye ilişkiyi burada kuruyoruz
 			builder.HasOne<AppUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);

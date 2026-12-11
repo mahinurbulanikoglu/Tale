@@ -163,9 +163,8 @@ namespace Tale.Persistence.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Authors")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
 
                     b.Property<string>("Category")
                         .HasMaxLength(100)
@@ -187,7 +186,6 @@ namespace Tale.Persistence.Migrations
                         .HasColumnType("integer");
 
                     b.Property<string>("PublishedDate")
-                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
@@ -229,9 +227,7 @@ namespace Tale.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId");
-
-                    b.HasIndex("Id", "Name")
+                    b.HasIndex("UserId", "Name")
                         .IsUnique();
 
                     b.ToTable("BookLists");
@@ -251,17 +247,12 @@ namespace Tale.Persistence.Migrations
                     b.Property<int>("BookId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("BookId1")
-                        .HasColumnType("integer");
-
                     b.Property<int>("BookListId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
 
                     b.HasIndex("BookId");
-
-                    b.HasIndex("BookId1");
 
                     b.HasIndex("BookListId", "BookId")
                         .IsUnique();
@@ -396,17 +387,13 @@ namespace Tale.Persistence.Migrations
             modelBuilder.Entity("Tale.Domain.Entities.BookListItem", b =>
                 {
                     b.HasOne("Tale.Domain.Entities.Book", "Book")
-                        .WithMany()
+                        .WithMany("BookListItems")
                         .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Tale.Domain.Entities.Book", null)
-                        .WithMany("bookListItems")
-                        .HasForeignKey("BookId1");
-
                     b.HasOne("Tale.Domain.Entities.BookList", "BookList")
-                        .WithMany("bookListItems")
+                        .WithMany("BookListItems")
                         .HasForeignKey("BookListId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -418,12 +405,12 @@ namespace Tale.Persistence.Migrations
 
             modelBuilder.Entity("Tale.Domain.Entities.Book", b =>
                 {
-                    b.Navigation("bookListItems");
+                    b.Navigation("BookListItems");
                 });
 
             modelBuilder.Entity("Tale.Domain.Entities.BookList", b =>
                 {
-                    b.Navigation("bookListItems");
+                    b.Navigation("BookListItems");
                 });
 #pragma warning restore 612, 618
         }

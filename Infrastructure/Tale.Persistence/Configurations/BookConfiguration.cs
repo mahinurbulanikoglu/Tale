@@ -17,7 +17,7 @@ namespace Tale.Persistence.Confugirations
 			builder.Property(x => x.ExternalId).IsRequired().HasMaxLength(100);
 			builder.HasIndex(x => x.ExternalId).IsUnique();
 			builder.Property(x => x.Title).IsRequired().HasMaxLength(500);
-			builder.Property(x => x.Authors).HasMaxLength(100);
+			builder.Property(x => x.Authors).HasMaxLength(500);
 			builder.Property(x => x.CoverUrl).HasMaxLength(1000);
 			builder.Property(x => x.Category).HasMaxLength(100);
 			builder.Property(x => x.PublishedDate).HasMaxLength(20);
