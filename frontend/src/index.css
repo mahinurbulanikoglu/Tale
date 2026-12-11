@@ -1,23 +1,15 @@
 @import "tailwindcss";
 
-/* Fontlar kendi sunucumuzdan gelir (paketler: @fontsource-variable/...). */
 @import "@fontsource-variable/fraunces";
 @import "@fontsource-variable/source-sans-3";
 
-/*
-  Tema bloğu: renkler ve fontlar yalnızca burada tanımlanır.
-  Bileşenlerde sabit renk kodu kullanılmaz; bg-background, text-foreground gibi tema adları kullanılır.
-  Kararlar ve gerekçeler: docs/DESIGN.md
-*/
 @theme {
-  /* Zemin ve metin */
   --color-background: #f5ebdd; /* krem/parşömen: ana arka plan */
   --color-surface: #fffaf2;    /* kart, input zemini */
   --color-foreground: #39291f; /* koyu espresso: başlıklar */
   --color-muted: #715d4b;      /* metinler */
   --color-border: #e4d8c4;
 
-  /* Vurgular */
   --color-primary: #a8793f;            /* eskitilmiş altın: butonlar */
   --color-primary-hover: #8c6337;
   --color-primary-foreground: #fffaf2; /* altın üzerindeki yazı (18px kalın kullan, bkz. DESIGN.md) */
@@ -25,32 +17,24 @@
   --color-shelf: #c9a27a;              /* raf çizgisi */
   --color-danger: #7a2e2e;             /* form hataları (bordo, krem üzerinde ~7.9:1) */
 
-  /* Göksel tonlar: yalnızca özel bölümler ve küçük detaylar */
   --color-night: #173b43; /* gece petrol mavisi */
   --color-ocean: #245b61; /* okyanus tonu */
 
-  /* Deri cilt renkleri: kategori kutuları, kapak yer tutucusu */
   --color-spine-1: #7a2e2e; /* bordo */
   --color-spine-2: #2f4a3a; /* orman yeşili */
   --color-spine-3: #24344d; /* lacivert */
   --color-spine-4: #7e5f24; /* hardal */
   --color-spine-5: #5a3a24; /* kahve */
 
-  /* Gölgeler: kahve tonlu, yumuşak (kitap kapakları) */
   --shadow-book: 0 6px 12px rgb(57 41 31 / 0.22);
   --shadow-book-hover: 0 10px 18px rgb(57 41 31 / 0.3);
 
-  /* Fontlar: başlıklar serif, arayüz sans */
   --font-serif: "Fraunces Variable", Georgia, serif;
   --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
 }
 
-/*
-  Temel stiller @layer base içinde: böylece bileşenlerdeki Tailwind sınıfları
-  (ör. açılış ekranında text-surface) bunları ezebilir. Katmansız yazılsalardı her zaman kazanırlardı.
-*/
+/* @layer base: bileşenlerdeki Tailwind sınıfları bu kuralları ezebilsin. */
 @layer base {
-  /* Metinler muted, başlıklar Fraunces + espresso. */
   body {
     @apply bg-background text-muted font-sans antialiased;
   }
@@ -62,7 +46,6 @@
     @apply font-serif text-foreground;
   }
 
-  /* Klavye ile gezerken görünen odak halkası (fareyle tıklayınca görünmez). */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }

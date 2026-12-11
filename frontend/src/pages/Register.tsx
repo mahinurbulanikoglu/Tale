@@ -23,7 +23,6 @@ function Register() {
   const [password, setPassword] = useState('')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
 
-  // Kayıt da token döndürür: başarılıysa kullanıcı doğrudan giriş yapmış olur.
   const mutation = useMutation({
     mutationFn: register,
     onSuccess: signIn,
@@ -44,7 +43,6 @@ function Register() {
     mutation.mutate({ userName: userName.trim(), email: email.trim(), password })
   }
 
-  // Alan değişince o alanın hatasını sil (kullanıcı düzeltirken kırmızı kalmasın).
   function clearError(field: keyof FieldErrors) {
     setFieldErrors((prev) => ({ ...prev, [field]: undefined }))
   }

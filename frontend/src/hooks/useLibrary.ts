@@ -2,10 +2,6 @@ import { useInfiniteQuery, useQuery, type InfiniteData } from '@tanstack/react-q
 import { getBook, getBooksByCategory, getCategories, getNewReleases, getPopular, searchBooks } from '../api/library'
 import type { BookInfo, PagedResult } from '../api/types'
 
-// Hook: "use" ile başlayan, bileşenlerde çağrılan yeniden kullanılabilir fonksiyon.
-// useQuery bize { data, isPending, isError, error, refetch } gibi alanlar verir.
-// queryKey önbellekteki adresidir: aynı anahtar = aynı veri, tekrar istek atılmaz.
-
 export function useCategories() {
   return useQuery({
     queryKey: ['library', 'categories'],
@@ -35,17 +31,11 @@ export function useBook(externalId: string) {
   })
 }
 
-// --- Sayfalı sonuçlar ("Load more") ---
-// useInfiniteQuery sayfaları tek tek çeker ve hepsini data.pages içinde saklar.
-// fetchNextPage() bir sonraki sayfayı ister; hasNextPage daha sayfa olup olmadığını söyler.
-
 export const MIN_QUERY_LENGTH = 2 // API kuralı: arama en az 2 karakter
 const RESULTS_PAGE_SIZE = 20
 
 type BookPage = PagedResult<BookInfo>
 
-// Sonraki sayfa numarası; yoksa undefined (= "Load more" gizlenir).
-// Google'ın toplam sayısı yaklaşık olduğundan boş gelen sayfada da dururuz.
 function nextPageParam(lastPage: BookPage) {
   return lastPage.hasMore && lastPage.items.length > 0 ? lastPage.page + 1 : undefined
 }

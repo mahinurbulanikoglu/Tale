@@ -4,26 +4,20 @@ import { useNavigate } from 'react-router'
 const MIN_QUERY_LENGTH = 2 // API kuralı: q en az 2 karakter
 
 type SearchBarProps = {
-  /** Kutuda başlangıçta yazan metin (ör. arama sonuçları sayfasında mevcut arama). */
   initialQuery?: string
 }
 
-/** Hap biçimli arama kutusu. Gönderilince /library/search?q=... sayfasına gider. */
 function SearchBar({ initialQuery = '' }: SearchBarProps) {
-  // Kontrollü input: kutudaki metin React state'inde tutulur, her tuşta güncellenir.
   const [query, setQuery] = useState(initialQuery)
-  // useNavigate: kodla başka bir sayfaya geçmek için (link tıklamadan).
   const navigate = useNavigate()
   const inputId = useId()
   const hintId = useId()
 
   const trimmed = query.trim()
   const tooShort = trimmed.length < MIN_QUERY_LENGTH
-  // Kullanıcı yazmaya başladı ama henüz yeterli değil: ipucu göster.
   const showHint = trimmed.length > 0 && tooShort
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    // Formun varsayılan davranışı sayfayı yeniden yüklemektir; bunu engelliyoruz.
     event.preventDefault()
     if (tooShort) return
     navigate(`/library/search?q=${encodeURIComponent(trimmed)}`)

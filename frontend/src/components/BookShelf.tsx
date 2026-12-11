@@ -12,16 +12,12 @@ type BookShelfProps = {
   onRetry: () => void
 }
 
-// Kart genişliği: mobilde ~3 kapak, büyük ekranda daha geniş.
 const CARD_WIDTH = 'w-28 flex-none snap-start sm:w-32 lg:w-36'
-// Yatay kaydırılan raf satırı. gap-5 (20px), BookCard'daki raf çizgisinin taşma payıyla aynı.
 const ROW = 'flex gap-5 overflow-x-auto snap-x snap-mandatory pt-1 pb-3 [scrollbar-width:thin]'
 
 const SKELETON_COUNT = 7
 
-/** Başlıklı yatay kitap rafı. Yükleniyor / boş / hata durumlarını kendisi gösterir. */
 function BookShelf({ title, books, isPending, error, onRetry }: BookShelfProps) {
-  // useId: sayfada benzersiz bir id üretir; başlığı bölüme bağlamak için (erişilebilirlik).
   const headingId = useId()
 
   return (
@@ -49,7 +45,6 @@ function BookShelf({ title, books, isPending, error, onRetry }: BookShelfProps) 
   )
 }
 
-/** Yüklenirken kapak biçiminde yanıp sönen kutular: düzen kaymaz. */
 function ShelfSkeleton() {
   return (
     <div className={ROW} aria-busy="true" aria-label="Loading books">

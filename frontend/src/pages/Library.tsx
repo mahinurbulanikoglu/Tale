@@ -3,7 +3,6 @@ import CategoryRow from '../components/CategoryRow'
 import SearchBar from '../components/SearchBar'
 import { useNewReleases, usePopular } from '../hooks/useLibrary'
 
-// Library sayfası: arama, kategoriler, Popular ve New Releases rafları.
 function Library() {
   const popular = usePopular()
   const newReleases = useNewReleases()

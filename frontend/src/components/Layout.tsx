@@ -1,7 +1,6 @@
 import { Outlet } from 'react-router'
 import Navbar from './Navbar'
 
-// Her sayfada ortak olan çerçeve: üstte menü, altında o anki sayfa (Outlet).
 function Layout() {
   return (
     <div className="min-h-screen">

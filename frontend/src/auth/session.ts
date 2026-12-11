@@ -1,8 +1,6 @@
 import type { AuthResponse } from '../api/types'
 
-// Giriş bilgisinin (oturum) localStorage'da saklanması.
-// Not: JWT'yi localStorage'da tutmak öğrenme projesi için yeterli; sayfaya kötü niyetli
-// bir script sızarsa (XSS) okunabilir. Üretimde genellikle HttpOnly cookie tercih edilir.
+// localStorage'daki token XSS ile okunabilir; üretimde HttpOnly cookie tercih edilir.
 
 export const SESSION_KEY = 'tale.session'
 
@@ -13,7 +11,6 @@ export interface Session {
   email: string
 }
 
-/** Bitiş zamanını milisaniye olarak verir. Saat dilimi yazılmamışsa UTC kabul eder. */
 export function expiryTime(session: Session): number {
   const value = session.expiresAt
   const hasZone = /(Z|[+-]\d{2}:?\d{2})$/.test(value)
@@ -25,7 +22,6 @@ function isExpired(session: Session) {
   return Number.isNaN(time) || time <= Date.now()
 }
 
-/** Kayıtlı oturumu okur. Yoksa, bozuksa veya süresi dolmuşsa null döner (ve siler). */
 export function readSession(): Session | null {
   const raw = localStorage.getItem(SESSION_KEY)
   if (!raw) return null
@@ -58,7 +54,6 @@ export function clearSession() {
   localStorage.removeItem(SESSION_KEY)
 }
 
-/** api/client.ts her istekte bunu çağırır. */
 export function getToken(): string | null {
   return readSession()?.token ?? null
 }

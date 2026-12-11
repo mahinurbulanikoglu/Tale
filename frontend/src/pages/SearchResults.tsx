@@ -5,9 +5,7 @@ import EmptyState from '../components/EmptyState'
 import SearchBar from '../components/SearchBar'
 import { MIN_QUERY_LENGTH, useSearchBooks } from '../hooks/useLibrary'
 
-/** /library/search?q=... : arama sonuçları. */
 function SearchResults() {
-  // useSearchParams: adresteki ?q=... gibi sorgu parametrelerini okur.
   const [searchParams] = useSearchParams()
   const query = (searchParams.get('q') ?? '').trim()
   const search = useSearchBooks(query)
@@ -18,7 +16,6 @@ function SearchResults() {
       <BackLink to="/library" label="Library" />
 
       <div className="mt-4 mb-8">
-        {/* key: arama değişince SearchBar sıfırlanıp yeni aramayı göstersin diye. */}
         <SearchBar key={query} initialQuery={query} />
       </div>
 

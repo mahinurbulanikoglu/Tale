@@ -6,21 +6,17 @@ import ErrorMessage from './ErrorMessage'
 const ROW = 'flex gap-3.5 overflow-x-auto snap-x snap-mandatory pt-1 pb-3 [scrollbar-width:thin]'
 const SKELETON_COUNT = 8
 
-/** "Browse by category" bölümü: yatay kaydırılan kategori kutucukları. */
 function CategoryRow() {
   const { data: categories, isPending, error, refetch } = useCategories()
   const headingId = useId()
-  // Okların kaydıracağı listeye erişmek için.
   const rowRef = useRef<HTMLUListElement>(null)
 
   function scrollRow(direction: 1 | -1) {
     const row = rowRef.current
     if (!row) return
-    // Görünen genişliğin %80'i kadar kaydır: bir sonraki kutular görünür, biraz da öncekinden kalır.
     row.scrollBy({ left: direction * row.clientWidth * 0.8, behavior: 'smooth' })
   }
 
-  // Kategori yoksa bölümü hiç gösterme.
   if (categories && categories.length === 0) return null
 
   return (
@@ -30,7 +26,6 @@ function CategoryRow() {
           Browse by category
         </h2>
 
-        {/* Oklar yalnızca masaüstünde; mobilde parmakla kaydırılır. */}
         {categories && (
           <div className="hidden gap-2 md:flex">
             <ArrowButton label="Scroll categories left" direction={-1} onClick={() => scrollRow(-1)} />

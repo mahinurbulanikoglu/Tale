@@ -14,7 +14,6 @@ import SearchResults from './pages/SearchResults'
 function App() {
   return (
     <Routes>
-      {/* Açılış ekranı kenardan kenara olduğu için Layout'un dar kapsayıcısının dışında. */}
       <Route path="/" element={<Home />} />
 
       <Route element={<Layout />}>

@@ -4,14 +4,10 @@ import BookCover from './BookCover'
 
 type BookCardProps = {
   book: BookInfo
-  /**
-   * true: kapağın altına raf çizgisi çizer (Popular / New Releases rafları).
-   * Çizgi sağdaki boşluğa (gap-5 = 20px) taşar, yan yana kartlarda kesintisiz raf olur.
-   */
+  // Çizgi sağdaki boşluğa (gap-5 = 20px) taşar, yan yana kartlarda kesintisiz raf olur.
   onShelf?: boolean
 }
 
-/** Kitap kartı: kapak, başlık (en fazla 2 satır), yazar. Tıklanınca kitap detayına gider. */
 function BookCard({ book, onShelf = false }: BookCardProps) {
   return (
     <Link to={`/books/${encodeURIComponent(book.externalId)}`} className="group block rounded-sm">

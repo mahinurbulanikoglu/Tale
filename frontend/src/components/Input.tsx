@@ -1,16 +1,12 @@
 import { useId, useState, type ComponentProps } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 
-// ComponentProps<'input'>: normal bir <input>'un aldığı tüm özellikler (type, value, onChange...).
 type InputProps = ComponentProps<'input'> & {
   label: string
-  /** Alanın altında kırmızı hata mesajı. */
   error?: string
-  /** Alanın altında yardımcı açıklama (ör. şifre kuralları). */
   hint?: string
 }
 
-/** Etiketli metin alanı. type="password" ise göster/gizle (göz) düğmesi ekler. */
 function Input({ label, error, hint, type = 'text', id, className = '', ...rest }: InputProps) {
   const autoId = useId()
   const inputId = id ?? autoId
@@ -20,7 +16,6 @@ function Input({ label, error, hint, type = 'text', id, className = '', ...rest 
   const isPassword = type === 'password'
   const [showPassword, setShowPassword] = useState(false)
 
-  // Ekran okuyucu alanı okurken ipucunu ve hatayı da okusun.
   const describedBy = [hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined
 
   return (

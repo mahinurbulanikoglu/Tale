@@ -2,15 +2,11 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import Navbar from '../components/Navbar'
 
-// public/ klasöründeki dosyalar sitenin kökünden olduğu gibi sunulur.
 const SKY_VIDEO_URL = '/videos/library-sky.mp4'
 
 function Home() {
-  // useRef: React'in çizdiği <video> öğesine doğrudan erişmek için bir "tutamaç".
   const videoRef = useRef<HTMLVideoElement>(null)
 
-  // useEffect: bileşen ekrana geldikten sonra çalışır. Burada kullanıcının
-  // "hareketi azalt" ayarını dinleyip videoyu durdurur ya da oynatırız.
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -20,20 +16,17 @@ function Home() {
       if (reduceMotion.matches) {
         video.pause()
       } else {
-        // Tarayıcı otomatik oynatmayı engellerse sessizce vazgeç.
         video.play().catch(() => {})
       }
     }
 
     applyMotionPreference()
     reduceMotion.addEventListener('change', applyMotionPreference)
-    // Bileşen ekrandan kalkınca dinlemeyi bırak (temizlik).
     return () => reduceMotion.removeEventListener('change', applyMotionPreference)
   }, [])
 
   return (
     <div className="relative h-dvh min-h-140 overflow-hidden bg-night">
-      {/* Arka plan videosu: sessiz, döngüde, dekoratif (ekran okuyucudan gizli). */}
       <video
         ref={videoRef}
         src={SKY_VIDEO_URL}
@@ -46,7 +39,6 @@ function Home() {
         className="absolute inset-0 h-full w-full object-cover object-top"
       />
 
-      {/* Yazıların okunması için üstte ve altta petrol tonlu hafif karartma. */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-linear-to-t from-night/90 via-night/35 via-40% to-transparent to-65%"
@@ -59,7 +51,6 @@ function Home() {
       <Navbar variant="overlay" />
 
       <main className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-16 text-center md:pb-24">
-        {/* İnce altın ayraç ve ortada küçük bir yıldız. */}
         <div aria-hidden="true" className="mb-5 flex items-center gap-3 text-primary">
           <span className="h-px w-12 bg-current" />
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">

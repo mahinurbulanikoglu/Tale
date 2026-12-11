@@ -3,9 +3,7 @@ import BackLink from '../components/BackLink'
 import BookGrid from '../components/BookGrid'
 import { useCategoryBooks } from '../hooks/useLibrary'
 
-/** /library/category/:name : bir kategorideki kitaplar. */
 function CategoryBooks() {
-  // useParams: adresteki :name gibi parçaları okur. React Router kodlanmış metni (%20) çözer.
   const { name = '' } = useParams()
   const books = useCategoryBooks(name)
 

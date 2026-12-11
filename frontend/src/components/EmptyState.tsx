@@ -1,10 +1,8 @@
 type EmptyStateProps = {
   message: string
-  /** İsteğe bağlı ikinci satır (ör. ne yapılabileceğine dair ipucu). */
   hint?: string
 }
 
-/** Gösterilecek veri yokken: küçük tarçın rengi yıldız ve mesaj. */
 function EmptyState({ message, hint }: EmptyStateProps) {
   return (
     <div className="flex items-start gap-3 py-8">

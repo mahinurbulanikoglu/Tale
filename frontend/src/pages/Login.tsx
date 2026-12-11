@@ -22,15 +22,11 @@ function Login() {
   const [password, setPassword] = useState('')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
 
-  // useMutation: veri değiştiren / gönderen istekler için (useQuery okumak içindi).
-  // mutate() isteği başlatır; isPending, error gibi durumları bizim yerimize tutar.
   const mutation = useMutation({
     mutationFn: login,
-    // Giriş başarılı: oturumu kaydet. user dolunca aşağıdaki <Navigate> returnUrl'e götürür.
     onSuccess: signIn,
   })
 
-  // Zaten giriş yapılmışsa (ya da az önce yapıldıysa) formu gösterme, hedefe git.
   if (user) return <Navigate to={returnUrl} replace />
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -63,7 +59,6 @@ function Login() {
     >
       <title>Log in · Tale</title>
 
-      {/* noValidate: tarayıcının kendi baloncuk uyarıları yerine bizim mesajlarımız görünsün. */}
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         {mutation.error && <ErrorMessage error={mutation.error} />}
 

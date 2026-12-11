@@ -1,7 +1,6 @@
 import { useContext } from 'react'
 import { AuthContext } from './authContext'
 
-/** Giriş bilgisine erişim: const { user, signIn, signOut } = useAuth() */
 export function useAuth() {
   const value = useContext(AuthContext)
   if (!value) {

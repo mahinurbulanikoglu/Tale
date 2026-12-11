@@ -10,7 +10,6 @@ import ErrorMessage from '../components/ErrorMessage'
 import { useBook } from '../hooks/useLibrary'
 import { formatPublishedDate } from '../lib/format'
 
-/** /books/:externalId : kitap detayı. */
 function BookDetail() {
   const { externalId = '' } = useParams()
   const { data: book, isPending, error, refetch } = useBook(externalId)
@@ -64,7 +63,6 @@ function BookInfoView({ book }: { book: BookInfo }) {
 
   return (
     <article className="flex flex-col gap-10 md:flex-row md:items-start">
-      {/* React 19: bileşen içindeki <title> tarayıcı sekmesinin başlığını değiştirir. */}
       <title>{`${book.title} · Tale`}</title>
 
       <div className="w-52 flex-none sm:w-60 md:w-64">
@@ -111,7 +109,6 @@ function BookInfoView({ book }: { book: BookInfo }) {
   )
 }
 
-// Bu uzunluğu aşan açıklamalar kısaltılır, "Read more" ile açılır.
 const LONG_DESCRIPTION = 600
 
 function Description({ text }: { text: string | null }) {
@@ -143,11 +140,9 @@ function Description({ text }: { text: string | null }) {
   )
 }
 
-/** Sitenin içinden gelindiyse bir önceki sayfaya (ör. arama sonuçları) döner; doğrudan açıldıysa Library'ye. */
 function BackButton() {
   const navigate = useNavigate()
   const location = useLocation()
-  // Sayfa doğrudan adres çubuğundan açıldıysa React Router'ın geçmişinde önceki sayfa yoktur.
   const cameFromSite = location.key !== 'default'
 
   if (!cameFromSite) return <BackLink to="/library" label="Library" />

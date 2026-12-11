@@ -5,7 +5,6 @@ type BackLinkProps = {
   label: string
 }
 
-/** Sayfanın üstündeki "← Library" gibi geri bağlantısı. */
 function BackLink({ to, label }: BackLinkProps) {
   return (
     <Link

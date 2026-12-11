@@ -3,12 +3,7 @@ const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ]
 
-/**
- * Google'ın serbest biçimli yayın tarihini okunur hale getirir.
- * "2005" → "2005", "2005-06" → "June 2005", "2005-06-01" → "June 1, 2005".
- * Tanınmayan biçim olduğu gibi döner.
- * (new Date() kullanmıyoruz: saat dilimi yüzünden gün bir geri kayabiliyor.)
- */
+// new Date() kullanılmıyor: saat dilimi yüzünden gün bir geri kayabiliyor.
 export function formatPublishedDate(value: string): string {
   const match = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(value.trim())
   if (!match) return value

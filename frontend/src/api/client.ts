@@ -2,9 +2,6 @@ import { clearSession, getToken } from '../auth/session'
 import { translateError } from './errorMessages'
 import type { ApiErrorBody } from './types'
 
-// Tüm API çağrıları bu dosyadaki apiRequest fonksiyonundan geçer.
-// Adres, token ve hata işleme tek yerde olsun diye.
-
 const BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 /** API'den başarısız cevap geldiğinde fırlatılan hata. status 0 = sunucuya hiç ulaşılamadı. */
@@ -20,7 +17,6 @@ export class ApiError extends Error {
   }
 }
 
-// Sunucu mesaj göndermediyse kullanıcıya gösterilecek anlaşılır metin.
 export function fallbackMessage(status: number): string {
   switch (status) {
     case 0:
@@ -36,18 +32,12 @@ export function fallbackMessage(status: number): string {
   }
 }
 
-// 401 geldiğinde ne yapılacağını (Login'e yönlendirme) auth katmanı sonradan buraya bağlar.
 let unauthorizedHandler: (() => void) | null = null
 
 export function setUnauthorizedHandler(handler: (() => void) | null) {
   unauthorizedHandler = handler
 }
 
-/**
- * API'ye istek atar, JSON cevabı T tipinde döner.
- * Başarısız cevapta ApiError fırlatır.
- * Örnek: apiRequest<string[]>('/api/library/categories')
- */
 export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers)
   headers.set('Accept', 'application/json')
@@ -64,7 +54,6 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   try {
     response = await fetch(`${BASE_URL}${path}`, { ...options, headers })
   } catch {
-    // Ağ hatası, sunucu kapalı veya HTTPS sertifikasına güvenilmiyor.
     throw new ApiError(0, [])
   }
 
@@ -77,7 +66,6 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     throw new ApiError(response.status, await readErrors(response))
   }
 
-  // 204 No Content: gövde yok (ör. silme işlemleri).
   if (response.status === 204) {
     return undefined as T
   }
@@ -85,7 +73,6 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   return (await response.json()) as T
 }
 
-// Hata gövdesini { errors: string[] } olarak okumaya çalışır. Gövde boşsa veya biçim farklıysa [] döner.
 async function readErrors(response: Response): Promise<string[]> {
   const text = await response.text()
   if (!text) return []
@@ -94,7 +81,6 @@ async function readErrors(response: Response): Promise<string[]> {
     const body = JSON.parse(text) as Partial<ApiErrorBody>
     if (Array.isArray(body.errors)) return body.errors.map(translateError)
   } catch {
-    // JSON değil; varsayılan mesaj kullanılacak.
   }
   return []
 }

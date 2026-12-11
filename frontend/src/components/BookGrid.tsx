@@ -7,21 +7,17 @@ type BookGridProps = {
   books: BookInfo[] | undefined
   isPending: boolean
   error: unknown
-  /** İlk sayfa yüklenemediyse baştan dene. */
   onRetry: () => void
   hasMore: boolean
   isLoadingMore: boolean
-  /** "Load more" ya da sonraki sayfa hatasında "Try again". */
   onLoadMore: () => void
   emptyMessage: string
   emptyHint?: string
 }
 
-// Ekran genişledikçe sütun sayısı kendiliğinden artar (her kart en az 8rem = 128px).
 const GRID = 'grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-x-5 gap-y-8'
 const SKELETON_COUNT = 12
 
-/** Arama ve kategori sonuçları: kitap ızgarası + "Load more". Üç durumu kendisi gösterir. */
 function BookGrid({
   books,
   isPending,
@@ -35,7 +31,6 @@ function BookGrid({
 }: BookGridProps) {
   if (isPending) return <GridSkeleton />
 
-  // Hiç veri yokken hata: ilk sayfa yüklenemedi.
   if (!books) return <ErrorMessage error={error} onRetry={onRetry} />
 
   if (books.length === 0) return <EmptyState message={emptyMessage} hint={emptyHint} />
@@ -52,7 +47,6 @@ function BookGrid({
 
       <div className="mt-10 flex justify-center">
         {error ? (
-          // Veri var ama sonraki sayfa yüklenemedi: eldekiler kalır, yalnızca o sayfa tekrar denenir.
           <ErrorMessage error={error} onRetry={onLoadMore} />
         ) : (
           hasMore && (
