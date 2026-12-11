@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { ApiError } from '../api/client'
 import { useAuth } from '../auth/useAuth'
 import type { BookInfo } from '../api/types'
+import AddToListModal from '../components/AddToListModal'
 import BackLink from '../components/BackLink'
 import BookCover from '../components/BookCover'
 import EmptyState from '../components/EmptyState'
@@ -45,6 +46,7 @@ function BookInfoView({ book }: { book: BookInfo }) {
   const navigate = useNavigate()
   const location = useLocation()
   const { user } = useAuth()
+  const [pickerOpen, setPickerOpen] = useState(false)
 
   const details = [
     book.category,
@@ -57,8 +59,7 @@ function BookInfoView({ book }: { book: BookInfo }) {
       navigate(`/login?returnUrl=${encodeURIComponent(location.pathname)}`)
       return
     }
-    // TODO (lists fazı): liste seçme penceresi
-    navigate('/my-books')
+    setPickerOpen(true)
   }
 
   return (
@@ -104,6 +105,13 @@ function BookInfoView({ book }: { book: BookInfo }) {
         </button>
 
         <Description text={book.description} />
+
+        <AddToListModal
+          open={pickerOpen}
+          onClose={() => setPickerOpen(false)}
+          externalId={book.externalId}
+          bookTitle={book.title}
+        />
       </div>
     </article>
   )
