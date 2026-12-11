@@ -14,3 +14,7 @@ export function formatPublishedDate(value: string): string {
   if (!day) return `${monthName} ${year}`
   return `${monthName} ${Number(day)}, ${year}`
 }
+
+export function bookCountLabel(count: number) {
+  return count === 1 ? '1 book' : `${count} books`
+}

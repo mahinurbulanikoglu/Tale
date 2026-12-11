@@ -1,6 +1,7 @@
 import { BookCheck, BookHeart, BookMarked } from 'lucide-react'
 import { Link } from 'react-router'
 import type { BookList } from '../api/types'
+import { bookCountLabel } from '../lib/format'
 import { spineColorAt } from '../lib/spine'
 
 type ListTileProps = {
@@ -8,18 +9,12 @@ type ListTileProps = {
   index: number
 }
 
-function listIcon(list: BookList) {
-  if (!list.isDefault) return BookHeart
-  return list.name.toLowerCase() === 'read' ? BookCheck : BookMarked
-}
-
-export function bookCountLabel(count: number) {
-  return count === 1 ? '1 book' : `${count} books`
+function ListIcon({ list }: { list: BookList }) {
+  if (!list.isDefault) return <BookHeart size={22} />
+  return list.name.toLowerCase() === 'read' ? <BookCheck size={22} /> : <BookMarked size={22} />
 }
 
 function ListTile({ list, index }: ListTileProps) {
-  const Icon = listIcon(list)
-
   return (
     <Link
       to={`/my-books/${list.id}`}
@@ -29,7 +24,7 @@ function ListTile({ list, index }: ListTileProps) {
         aria-hidden="true"
         className={`flex size-11 items-center justify-center rounded-full text-surface ${spineColorAt(index)}`}
       >
-        <Icon size={22} />
+        <ListIcon list={list} />
       </span>
       <span>
         <span className="line-clamp-2 font-serif text-xl leading-tight font-semibold text-foreground">
