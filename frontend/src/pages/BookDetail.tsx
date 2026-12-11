@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { ApiError } from '../api/client'
+import { useAuth } from '../auth/useAuth'
 import type { BookInfo } from '../api/types'
 import BackLink from '../components/BackLink'
 import BookCover from '../components/BookCover'
@@ -44,6 +45,7 @@ function BookDetail() {
 function BookInfoView({ book }: { book: BookInfo }) {
   const navigate = useNavigate()
   const location = useLocation()
+  const { user } = useAuth()
 
   const details = [
     book.category,
@@ -52,9 +54,12 @@ function BookInfoView({ book }: { book: BookInfo }) {
   ].filter((item): item is string => Boolean(item))
 
   function handleAddToList() {
-    // Giriş sistemi henüz yok: her zaman Login'e gider, girişten sonra bu kitaba dönülür.
-    // Auth adımında: giriş yapılmışsa burada liste seçme penceresi açılacak.
-    navigate(`/login?returnUrl=${encodeURIComponent(location.pathname)}`)
+    if (!user) {
+      navigate(`/login?returnUrl=${encodeURIComponent(location.pathname)}`)
+      return
+    }
+    // TODO (lists fazı): liste seçme penceresi
+    navigate('/my-books')
   }
 
   return (
