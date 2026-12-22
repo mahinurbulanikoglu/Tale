@@ -70,6 +70,13 @@ def cleanup():
     for o in list(bpy.data.objects):
         if o.type == "FONT":
             bpy.data.objects.remove(o, do_unlink=True)
+    for m in bpy.data.materials:
+        if m.node_tree is None:
+            continue
+        for n in list(m.node_tree.nodes):
+            if n.type == "TEX_IMAGE" and n.name != "BakeTarget" and (n.image is None or not n.image.has_data):
+                log("missing image removed", m.name, n.image.name if n.image else None)
+                m.node_tree.nodes.remove(n)
     meshes = [o for o in bpy.data.objects if o.type == "MESH" and not o.name.startswith("Cut_") and not is_woman(o)]
     for o in meshes:
         if o.data.users > 1:

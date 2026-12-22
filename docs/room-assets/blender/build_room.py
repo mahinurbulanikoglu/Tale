@@ -931,20 +931,31 @@ def soften_torso(body):
     """Kazak bölgesini dinlenme pozunda yumuşatıp hafifçe şişirir; iskelet ağırlıkları korunur."""
     bm = bmesh.new()
     bm.from_mesh(body.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
     lo = Vector([min(v.co[i] for v in bm.verts) for i in range(3)])
     hi = Vector([max(v.co[i] for v in bm.verts) for i in range(3)])
     size = hi - lo
 
-    def gen(v):
-        return Vector(((v.co.x - lo.x) / size.x, (v.co.y - lo.y) / size.y, (v.co.z - lo.z) / size.z))
+    def step(a, b, x):
+        t = max(0.0, min(1.0, (x - a) / (b - a)))
+        return t * t * (3 - 2 * t)
 
-    torso = [v for v in bm.verts if 0.5 < gen(v).z < 0.83 and abs(gen(v).x - 0.5) < 0.14]
-    for _ in range(8):
-        bmesh.ops.smooth_laplacian_vert(bm, verts=torso, lambda_factor=1.0, lambda_border=0.0,
-                                        use_x=True, use_y=True, use_z=False, preserve_volume=True)
+    def weight(v):
+        gx, gz = (v.co.x - lo.x) / size.x, (v.co.z - lo.z) / size.z
+        return step(0.52, 0.58, gz) * (1 - step(0.76, 0.81, gz)) * (1 - step(0.1, 0.15, abs(gx - 0.5)))
+
+    w = {v: weight(v) for v in bm.verts}
+    region = [v for v in bm.verts if w[v] > 0 and v.link_edges]
+    for _ in range(30):
+        new = {}
+        for v in region:
+            avg = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / len(v.link_edges)
+            new[v] = v.co.lerp(avg, 0.6 * w[v])
+        for v, co in new.items():
+            v.co = co
     bm.normal_update()
-    for v in torso:
-        v.co += v.normal * 0.01
+    for v in region:
+        v.co += v.normal * 0.012 * w[v]
     bm.to_mesh(body.data)
     bm.free()
 
