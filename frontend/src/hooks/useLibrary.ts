@@ -74,3 +74,21 @@ export function useCategoryBooks(name: string) {
     select: mergePages,
   })
 }
+
+const PREVIEW_SIZE = 12
+
+// Library sayfasındaki raf satırları: yalnızca ilk sayfa.
+export function useCategoryPreview(name: string) {
+  return useQuery({
+    queryKey: ['library', 'category-preview', name],
+    queryFn: () => getBooksByCategory(name, 1, PREVIEW_SIZE),
+  })
+}
+
+export function useSearchPreview(query: string) {
+  return useQuery({
+    queryKey: ['library', 'search-preview', query],
+    queryFn: () => searchBooks(query, 1, PREVIEW_SIZE),
+    enabled: query.length >= MIN_QUERY_LENGTH,
+  })
+}

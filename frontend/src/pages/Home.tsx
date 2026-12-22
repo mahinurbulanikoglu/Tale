@@ -1,90 +1,96 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import Navbar from '../components/Navbar'
+import { useAuth } from '../auth/useAuth'
+import Footer from '../components/Footer'
+import { computeIntroFrame, STILL_FRAMES } from '../components/intro/introFrame'
+import IntroStage from '../components/intro/IntroStage'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
-const SKY_VIDEO_URL = '/videos/library-sky.mp4'
-
-function Home() {
-  const videoRef = useRef<HTMLVideoElement>(null)
+// Sahne 700vh boyunca sabit kalır; kaydırılan 600vh, 0..1 ilerlemeye çevrilir.
+function ScrollIntro() {
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [progress, setProgress] = useState(0)
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-    function applyMotionPreference() {
-      const video = videoRef.current
-      if (!video) return
-      if (reduceMotion.matches) {
-        video.pause()
-      } else {
-        video.play().catch(() => {})
-      }
+    let raf = 0
+    function update() {
+      raf = 0
+      const track = trackRef.current
+      if (!track) return
+      const scrollable = track.offsetHeight - window.innerHeight
+      const next = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / scrollable))
+      setProgress((prev) => (Math.abs(prev - next) > 0.0005 ? next : prev))
     }
-
-    applyMotionPreference()
-    reduceMotion.addEventListener('change', applyMotionPreference)
-    return () => reduceMotion.removeEventListener('change', applyMotionPreference)
+    function schedule() {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
   }, [])
 
+  const frame = useMemo(() => computeIntroFrame(progress), [progress])
+
   return (
-    <div className="relative h-dvh min-h-140 overflow-hidden bg-night">
-      <video
-        ref={videoRef}
-        src={SKY_VIDEO_URL}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-top"
-      />
+    <div ref={trackRef} className="relative h-[700vh]">
+      <div className="sticky top-0 h-screen min-h-160 overflow-hidden">
+        <IntroStage frame={frame} />
+      </div>
+    </div>
+  )
+}
 
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-t from-night/90 via-night/35 via-40% to-transparent to-65%"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-night/60 to-transparent"
-      />
-
-      <Navbar variant="overlay" />
-
-      <main className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-16 text-center md:pb-24">
-        <div aria-hidden="true" className="mb-5 flex items-center gap-3 text-primary">
-          <span className="h-px w-12 bg-current" />
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z" />
-          </svg>
-          <span className="h-px w-12 bg-current" />
+// Hareket azaltma açıksa aynı hikâye, alt alta dört sabit kare olarak.
+function StillIntro() {
+  return (
+    <>
+      {STILL_FRAMES.map((p, i) => (
+        <div key={p} className="relative h-screen min-h-160 overflow-hidden">
+          <IntroStage frame={computeIntroFrame(p, true)} showHeader={i === 0} showHero={i === 0} />
         </div>
+      ))}
+    </>
+  )
+}
 
-        <h1 className="text-7xl leading-none font-semibold text-surface drop-shadow-lg md:text-8xl lg:text-9xl">
-          Tale
-        </h1>
-        <p className="mt-4 mb-8 max-w-md text-lg text-surface/85 drop-shadow md:text-xl">
+function Home() {
+  const reduceMotion = usePrefersReducedMotion()
+  const { user } = useAuth()
+
+  return (
+    <div className="bg-night-deep">
+      {reduceMotion ? <StillIntro /> : <ScrollIntro />}
+
+      <section className="bg-background px-[8vw] pt-30 pb-35 text-center">
+        <p className="text-xs font-bold tracking-[2px] text-primary">GOOD MORNING, READER</p>
+        <h2 className="mx-auto mt-4 max-w-205 text-4xl leading-[1.08] font-semibold md:text-[56px]">
           Every shelf holds a story waiting for you.
+        </h2>
+        <p className="mx-auto mt-4.5 max-w-140 text-[19px] leading-relaxed">
+          Search, collect and keep track of the books you love, all in one quiet place.
         </p>
-
-        <Link
-          to="/library"
-          className="inline-flex h-13 items-center gap-2 rounded-full bg-primary px-8 text-lg font-bold text-primary-foreground shadow-lg transition-colors hover:bg-primary-hover"
-        >
-          Explore the Library
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+        <div className="mt-9 flex flex-wrap justify-center gap-3.5">
+          <Link
+            to="/library"
+            className="rounded-full bg-primary px-7.5 py-3.5 text-lg font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
           >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </Link>
-      </main>
+            Explore the Library
+          </Link>
+          <Link
+            to={user ? '/my-library' : '/register'}
+            className="rounded-full border-[1.5px] border-primary px-7 py-3.25 text-lg font-bold text-primary-hover transition-colors hover:bg-primary/10"
+          >
+            {user ? 'Open My Library' : 'Create account'}
+          </Link>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   )
 }

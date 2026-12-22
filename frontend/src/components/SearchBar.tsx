@@ -5,9 +5,11 @@ const MIN_QUERY_LENGTH = 2 // API kuralı: q en az 2 karakter
 
 type SearchBarProps = {
   initialQuery?: string
+  onDark?: boolean // koyu zemin üstünde: ipucu yazısı açık renk
+  className?: string
 }
 
-function SearchBar({ initialQuery = '' }: SearchBarProps) {
+function SearchBar({ initialQuery = '', onDark = false, className = 'max-w-2xl' }: SearchBarProps) {
   const [query, setQuery] = useState(initialQuery)
   const navigate = useNavigate()
   const inputId = useId()
@@ -24,7 +26,7 @@ function SearchBar({ initialQuery = '' }: SearchBarProps) {
   }
 
   return (
-    <form role="search" onSubmit={handleSubmit} className="max-w-2xl">
+    <form role="search" onSubmit={handleSubmit} className={className}>
       <div className="flex items-center gap-2 rounded-full border border-border bg-surface py-1.5 pr-1.5 pl-5 shadow-sm focus-within:border-primary">
         <svg
           aria-hidden="true"
@@ -35,7 +37,7 @@ function SearchBar({ initialQuery = '' }: SearchBarProps) {
           stroke="currentColor"
           strokeWidth="1.8"
           strokeLinecap="round"
-          className="flex-none"
+          className="flex-none text-muted"
         >
           <circle cx="11" cy="11" r="7" />
           <path d="M20 20l-3.5-3.5" />
@@ -64,7 +66,7 @@ function SearchBar({ initialQuery = '' }: SearchBarProps) {
       </div>
 
       {showHint && (
-        <p id={hintId} className="mt-2 ml-5 text-sm">
+        <p id={hintId} className={`mt-2 ml-5 text-sm ${onDark ? 'text-parchment' : ''}`}>
           Type at least {MIN_QUERY_LENGTH} characters.
         </p>
       )}

@@ -19,6 +19,25 @@
 
   --color-night: #173b43; /* gece petrol mavisi */
   --color-ocean: #245b61; /* okyanus tonu */
+  --color-night-deep: #0b1f24;  /* tanıtım ekranının gece zemini */
+  --color-on-night: #d9e4e2;    /* petrol zemin üstündeki metin */
+  --color-on-night-soft: #c8d6d4;
+  --color-on-night-muted: #9fb4b1;
+  --color-parchment: #e8dcc8;   /* koyu zemin üstündeki krem metin, kitap iç sayfası */
+  --color-paper: #fbf4e6;       /* açık kitap sayfası */
+  --color-gold-light: #e8c48c;  /* "NEW" etiketi, cilt çizgileri */
+  --color-glow: #ffc478;        /* fener ışığı (opaklıkla kullanılır) */
+  --color-sun: #ffd696;         /* sabah güneşi (opaklıkla kullanılır) */
+
+  /* Tanıtım koridoru: duvar ve zemin geçişleri */
+  --color-corridor-1: #081a1e;
+  --color-corridor-2: #0d252b;
+  --color-corridor-3: #0f2a30;
+  --color-corridor-4: #143740;
+  --color-corridor-5: #0a1d21;
+  --color-wall-1: #0c2227;
+  --color-wall-2: #1a424b;
+  --color-wall-3: #143640;
 
   --color-spine-1: #7a2e2e; /* bordo */
   --color-spine-2: #2f4a3a; /* orman yeşili */
@@ -28,6 +47,15 @@
 
   --shadow-book: 0 6px 12px rgb(57 41 31 / 0.22);
   --shadow-book-hover: 0 10px 18px rgb(57 41 31 / 0.3);
+  --shadow-hero: 0 24px 48px -32px rgb(23 59 67 / 0.9);
+  --shadow-float: 0 8px 20px -10px rgb(57 41 31 / 0.6);  /* raf okları */
+  --shadow-search: 0 14px 30px -16px rgb(0 0 0 / 0.6);
+  --shadow-wall-book: 0 18px 30px -12px rgb(0 0 0 / 0.7);
+  --shadow-tome: 0 30px 60px -28px rgb(20 16 10 / 0.6);
+  --shadow-cover: inset 7px 0 0 rgb(0 0 0 / 0.2), 0 30px 60px -28px rgb(20 16 10 / 0.6);
+  --shadow-spine: inset 4px 0 0 rgb(255 255 255 / 0.08), inset -5px 0 0 rgb(0 0 0 / 0.22);
+  --shadow-page-back: inset -7px 0 0 rgb(0 0 0 / 0.08);
+  --shadow-mini-cover: inset 3px 0 0 rgb(0 0 0 / 0.2), 0 8px 14px -8px rgb(0 0 0 / 0.5);
 
   --font-serif: "Fraunces Variable", Georgia, serif;
   --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;

@@ -12,8 +12,8 @@ import {
 // Tüm anahtarlar 'lists' ile başlar; çıkışta AuthProvider bunları siler.
 const LISTS_KEY = ['lists'] as const
 
-export function useLists() {
-  return useQuery({ queryKey: LISTS_KEY, queryFn: getLists, staleTime: 0 })
+export function useLists(enabled = true) {
+  return useQuery({ queryKey: LISTS_KEY, queryFn: getLists, staleTime: 0, enabled })
 }
 
 export function useList(id: number) {

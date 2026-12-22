@@ -16,7 +16,7 @@ Kullanıcıya **kendi büyülü kütüphanesini keşfediyormuş** hissi vermek. 
 - **Eski kitap illüstrasyonları havası:** ince çerçeve çizgileri, köşe süsleri, gravür hissi. Fotoğraf gibi ağır görseller değil.
 - **Zarif altın detaylar:** ince çizgiler, ayraçlar, ikon vurguları (eskitilmiş altın).
 - **Hafif doku:** parşömen/kâğıt dokusu çok düşük opaklıkta (fark edilir ama dikkat çekmez). Okunabilirliği asla düşürmez.
-- **Animasyon:** yalnızca açılış ekranındaki gökyüzü videosu ve küçük hover geçişleri (≤200ms). `prefers-reduced-motion` açıksa hareket durur.
+- **Animasyon:** açılış ekranındaki kaydırmaya bağlı "gece kütüphanesinden sabaha" sahnesi, Library hero'sundaki gökyüzü videosu ve küçük hover geçişleri (≤200ms). `prefers-reduced-motion` açıksa video durur, açılış sahnesi alt alta dört sabit kare olarak gösterilir.
 
 ## Renk paleti
 Değerler `frontend/src/index.css` içindeki `@theme` bloğunda. Bileşenler tema adlarını kullanır.
@@ -34,7 +34,14 @@ Değerler `frontend/src/index.css` içindeki `@theme` bloğunda. Bileşenler tem
 | Okyanus tonu (özel) | `ocean` | `#245B61` |
 | Kenarlık (onaylanacak) | `border` | `#E4D8C4` |
 | Raf çizgisi | `shelf` | `#C9A27A` |
-| Deri cilt renkleri: kategori kutuları, kapak yer tutucusu | `spine-1…5` | `#7A2E2E` bordo, `#2F4A3A` yeşil, `#24344D` lacivert, `#7E5F24` hardal, `#5A3A24` kahve |
+| Deri cilt renkleri: tür işaretleri, kapak yer tutucusu | `spine-1…5` | `#7A2E2E` bordo, `#2F4A3A` yeşil, `#24344D` lacivert, `#7E5F24` hardal, `#5A3A24` kahve |
+| Tanıtım ekranının gece zemini | `night-deep` | `#0B1F24` |
+| Petrol zemin üstündeki metin (açık → soluk) | `on-night`, `on-night-soft`, `on-night-muted` | `#D9E4E2`, `#C8D6D4`, `#9FB4B1` |
+| Koyu zemin üstündeki krem metin, kitap iç kapağı | `parchment` | `#E8DCC8` |
+| Açık kitap sayfası | `paper` | `#FBF4E6` |
+| "NEW" etiketi, cilt çizgileri | `gold-light` | `#E8C48C` |
+| Fener ışığı / sabah güneşi (yalnızca opaklıkla) | `glow`, `sun` | `#FFC478`, `#FFD696` |
+| Tanıtım koridoru geçişleri | `corridor-1…5`, `wall-1…3` | mockup'taki petrol tonları |
 
 **Kullanım kuralları**
 - Petrol (`night`) ve okyanus (`ocean`) **ana palet değildir:** yalnızca özel bölümler (açılış ekranı, öne çıkan bant), arka plan parçaları ve küçük dekoratif detaylarda.
@@ -59,18 +66,19 @@ Değerler `frontend/src/index.css` içindeki `@theme` bloğunda. Bileşenler tem
 - **Üç durum her yerde:** yükleniyor, boş, hata.
 
 ## Sayfalar
-1. **Açılış (`/`):** herkese her zaman gösterilir. Tam ekran, döngüde oynayan gökyüzü videosu (`frontend/public/videos/library-sky.mp4`, sessiz, `loop`). Zemin rengi `night` (video yüklenene kadar). Alt kısımda okunabilirlik için petrol tonlu hafif karartma. Üst menü şeffaf, krem yazılı. Ortada altta: altın yıldızlı ince ayraç, büyük "Tale" (Fraunces), slogan *"Every shelf holds a story waiting for you."*, **Explore the Library** butonu (→ `/library`). `prefers-reduced-motion` açıksa video durdurulur.
-2. **Üst menü (her sayfada):** Library, My Books, sağ üstte giriş ikonu. Giriş yapılmışsa kullanıcı menüsü (Çıkış). Açılışta şeffaf (`overlay`), diğer sayfalarda krem zemin + ince kenarlık.
-3. **Library (`/library`):** düz krem hero, kısa serif başlık ve hap biçimli arama; deri cilt kategori kutucukları (yatay kaydırma); "Popular" ve "New Releases" rafları (kapakların altında ince raf çizgisi).
-4. **Arama sonuçları / Kategori sayfası:** kitap kartı ızgarası, "Load more".
-5. **Kitap detay:** kapak, ad, yazar(lar), açıklama, kategori, sayfa sayısı, yayın tarihi, "Add to list" butonu.
-6. **Login / Sign Up:** klasik formlar, ikisi arasında geçiş bağlantısı (ayrı sayfa).
-7. **My Books:** liste kutucukları; "Wants to Read", "Read" ve "Create" kutusu.
-8. **Liste detay:** listedeki kitaplar, kitabı çıkarma; kendi listelerinde yeniden adlandırma ve silme.
+1. **Açılış (`/`), "Night to morning" (onaylı mockup, 2026-12-22):** herkese gösterilir. Sahne 700vh boyunca sabit kalır, kaydırdıkça ilerler: dairesel gece koridorunda yürüyüş ve dev başlık *"The Night Library"* → raftaki kitap sırtları kayar, "01 — Discover" paneli ve kendiliğinden yazılan arama → kahraman kitap öne döner ve açılır ("02 — Look closer") → kitap Wants To Read'e, sonra Read'e uçar ("03 — Build your shelves") ve zemin geceden sabaha (`night-deep` → `background`) döner. Ardından "Good morning, reader" bölümü (**Explore the Library**, **Create account** / girişliyse **Open My Library**) ve footer.
+2. **Üst menü:** ay logosu + Tale, Library, My Books, My Library; sağda **Log in** ve hap biçimli **Create account** (girişliyse kullanıcı menüsü). Açılışta şeffaf (`overlay`), sabaha geçince koyu yazıya döner (`tone="dark"`); diğer sayfalarda krem zemin + ince kenarlık. Keşif sayfalarında geniş ekranda üst menü yerine kenar çubuğu kullanılır.
+3. **Library (`/library`, onaylı mockup):** solda petrol kenar çubuğu (logo, hızlı arama, Discover: Library / New Releases / Top 10, Genres, My Shelves: My Library "NEW" + kullanıcının listeleri ve kitap sayıları). Sağda üstte My Books + kullanıcı menüsü; gökyüzü videolu, petrol karartmalı hero ("Find your next story" + arama); raf satırları: **For you** (girişliyse, son kaydedilen kitabın yazarından), **Top 10** (büyük çerçeveli sıra numaraları), **New Releases**, dört tür rafı. Satırlar yatay kayar, oklar üzerine gelince belirir. Arama, kategori ve kitap detayı da aynı kenar çubuklu düzeni kullanır. Dar ekranda kenar çubuğu gizlenir, üst menü gelir.
+4. **Footer (her sayfada):** petrol zemin, üstte altın çizgi; logo ve slogan, Explore / Your shelves / Account bağlantıları, "Book data from Google Books".
+5. **Arama sonuçları / Kategori sayfası:** kitap kartı ızgarası, "Load more".
+6. **Kitap detay:** kapak, ad, yazar(lar), açıklama, kategori, sayfa sayısı, yayın tarihi, "Add to list" butonu.
+7. **Login / Sign Up:** klasik formlar, ikisi arasında geçiş bağlantısı (ayrı sayfa).
+8. **My Books:** liste kutucukları; "Wants to Read", "Read" ve "Create" kutusu.
+9. **Liste detay:** listedeki kitaplar, kitabı çıkarma; kendi listelerinde yeniden adlandırma ve silme.
 
 ## Bileşen envanteri
 Temel: Button, Input, Modal, Toast, Spinner, EmptyState, ErrorMessage.
-Alana özel: Navbar (`default` / `overlay`), SearchBar, CategoryTile, BookCard, BookCover (kapak + bez cilt yer tutucusu), BookShelf, ListTile, CreateListTile, AddToListModal.
+Alana özel: BrandMark (ay + Tale), Navbar (`default` / `overlay`, `tone`), Footer, SearchBar (`onDark`), BookCard, BookCover (kapak + bez cilt yer tutucusu), ListTile, CreateListTile, AddToListModal. Library: LibraryLayout, LibrarySidebar, LibraryHero, ShelfRow (düz / `ranked`). Açılış: IntroStage + introFrame (kaydırma ilerlemesinden sahne hesabı).
 
 ## Etkileşimler
 - **Listeye ekle:** kitap detayından açılır; giriş yoksa Login'e götürür, girişten sonra geri döner. Liste seçilince ekler ve bildirim gösterir; kitap zaten listedeyse hata mesajını gösterir.
@@ -80,7 +88,7 @@ Alana özel: Navbar (`default` / `overlay`), SearchBar, CategoryTile, BookCard, 
 - **Hover:** kapak 2px yukarı kalkar, gölge biraz koyulaşır (150ms).
 
 ## Henüz açık olanlar
-- İkon seti (öneri: Lucide) ve logo
+- İkon seti (öneri: Lucide). Logo: ince çizgili ay + "Tale" (onaylı mockup)
 - Kenarlık rengi `#E4D8C4` onayı
 - Göksel süs SVG'lerinin ve kâğıt dokusunun kendisi
 - Book detail, Login, My Books ekranlarının görsel tasarımı

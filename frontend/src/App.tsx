@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import ProtectedRoute from './auth/ProtectedRoute'
 import Layout from './components/Layout'
+import LibraryLayout from './components/library/LibraryLayout'
 import BookDetail from './pages/BookDetail'
 import CategoryBooks from './pages/CategoryBooks'
 import Home from './pages/Home'
@@ -30,11 +31,14 @@ function App() {
         />
       </Route>
 
-      <Route element={<Layout />}>
+      <Route element={<LibraryLayout />}>
         <Route path="/library" element={<Library />} />
         <Route path="/library/search" element={<SearchResults />} />
         <Route path="/library/category/:name" element={<CategoryBooks />} />
         <Route path="/books/:externalId" element={<BookDetail />} />
+      </Route>
+
+      <Route element={<Layout />}>
         <Route element={<ProtectedRoute />}>
           <Route path="/my-books" element={<MyBooks />} />
           <Route path="/my-books/:id" element={<ListDetail />} />
