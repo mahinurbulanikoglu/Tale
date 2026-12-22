@@ -4,3 +4,7 @@ obj/
 
 # 3D model paketleri (yerel, commit edilmez)
 docs/room-assets/packs/
+# Blender sahne dosyalari ve renderlar (yerel)
+docs/room-assets/blender/*.blend
+docs/room-assets/blender/*.blend1
+docs/room-assets/renders/
