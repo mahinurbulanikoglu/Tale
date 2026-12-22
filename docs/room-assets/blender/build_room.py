@@ -1093,7 +1093,7 @@ def setup_world_and_camera():
     nt = ensure_nodes(world)
     bg = next(n for n in nt.nodes if n.type == "BACKGROUND")
     bg.inputs["Color"].default_value = lin("#0b1020")
-    bg.inputs["Strength"].default_value = 1.0
+    bg.inputs["Strength"].default_value = 2.0
 
     loc, target, lens = CAMERAS[CAMERA]
     cam_d = bpy.data.cameras.new("Camera")
@@ -1113,7 +1113,7 @@ def setup_world_and_camera():
         except (AttributeError, TypeError):
             pass
     sc.view_settings.view_transform = "AgX"
-    sc.view_settings.exposure = 0.35
+    sc.view_settings.exposure = 1.3
 
 
 def reset():
@@ -1147,7 +1147,7 @@ def main():
     build_rug(props)
     build_chess_corner(props, lights)
     build_reading_corner(props, lights)
-    area_light("L_Fill", (0, -6.5, 4.0), (0, 2.0, 1.5), lights, 70, "#9fb0e0", 5.0)
+    area_light("L_Fill", (0, -6.5, 4.0), (0, 2.0, 1.5), lights, 160, "#9fb0e0", 5.0)
     build_preview_books(books, all_slots)
     setup_world_and_camera()
 

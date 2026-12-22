@@ -16,7 +16,7 @@ function itemClass({ isActive }: { isActive: boolean }) {
 
 function LibrarySidebar() {
   return (
-    <aside className="hidden w-70 flex-none flex-col gap-7 bg-night px-4.5 pt-7 pb-10 text-on-night lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-70 flex-none flex-col gap-5 self-start overflow-y-auto overscroll-contain bg-night px-4.5 pt-6 pb-8 text-on-night [scrollbar-color:var(--color-ocean)_transparent] scrollbar-thin lg:flex">
       <BrandMark className="px-3 text-surface" textClassName="text-[30px] tracking-[.5px]" />
       <QuickSearch />
 
@@ -92,7 +92,7 @@ function Genres() {
             <NavLink
               key={name}
               to={`/library/category/${encodeURIComponent(name)}`}
-              className={(state) => `${itemClass(state)} py-1.75`}
+              className={(state) => `${itemClass(state)} py-1.5`}
             >
               <span aria-hidden="true" className={`size-2 rounded-xs ring-1 ring-surface/35 ${spineColorAt(index)}`} />
               {name}
