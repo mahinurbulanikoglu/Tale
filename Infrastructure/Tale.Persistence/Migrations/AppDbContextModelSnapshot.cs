@@ -260,6 +260,41 @@ namespace Tale.Persistence.Migrations
                     b.ToTable("BookListItems");
                 });
 
+            modelBuilder.Entity("Tale.Domain.Entities.ShelfPlacement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookListItemId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("PlacedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("SlotIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookListItemId")
+                        .IsUnique();
+
+                    b.HasIndex("UserId", "Year", "SlotIndex")
+                        .IsUnique();
+
+                    b.ToTable("ShelfPlacements");
+                });
+
             modelBuilder.Entity("Tale.Persistence.Identity.AppUser", b =>
                 {
                     b.Property<string>("Id")
@@ -401,6 +436,23 @@ namespace Tale.Persistence.Migrations
                     b.Navigation("Book");
 
                     b.Navigation("BookList");
+                });
+
+            modelBuilder.Entity("Tale.Domain.Entities.ShelfPlacement", b =>
+                {
+                    b.HasOne("Tale.Domain.Entities.BookListItem", "BookListItem")
+                        .WithOne()
+                        .HasForeignKey("Tale.Domain.Entities.ShelfPlacement", "BookListItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tale.Persistence.Identity.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("BookListItem");
                 });
 
             modelBuilder.Entity("Tale.Domain.Entities.Book", b =>

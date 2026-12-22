@@ -34,6 +34,7 @@ namespace Tale.Persistence
 			}).AddEntityFrameworkStores<AppDbContext>();
 			services.AddScoped<IAuthService, AuthService>();
 			services.AddScoped<IBookListService, BookListService>();
+			services.AddScoped<IShelfService, ShelfService>();
 
 		}
 	}

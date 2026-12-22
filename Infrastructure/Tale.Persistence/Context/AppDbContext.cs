@@ -19,6 +19,7 @@ namespace Tale.Persistence.Context
 		public DbSet<Book> Books => Set<Book>();
 		public DbSet<BookList> BookLists => Set<BookList>();
 		public DbSet<BookListItem> BookListItems => Set<BookListItem>();
+		public DbSet<ShelfPlacement> ShelfPlacements => Set<ShelfPlacement>();
 
 		protected override void OnModelCreating(ModelBuilder builder)
 		{
