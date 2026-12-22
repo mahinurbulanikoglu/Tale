@@ -18,11 +18,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.normpath(os.path.join(HERE, ".."))
 MEGAKIT = os.path.join(ASSETS, "packs", "Fantasy Props MegaKit[Standard]", "Exports", "glTF")
 RENDERS = os.path.join(ASSETS, "renders")
+PACKS = os.path.join(ASSETS, "packs")
+UBC = os.path.join(PACKS, "Universal Base Characters[Standard]", "Universal Base Characters[Standard]")
+FEMALE = os.path.join(UBC, "Base Characters", "Godot - UE", "Superhero_Female_FullBody.gltf")
+HAIR = os.path.join(UBC, "Hairstyles", "Rigged to Head Bone", "glTF (Godot -Unreal)", "Hair_Long.gltf")
+UAL = os.path.join(PACKS, "Universal Animation Library[Standard]", "Universal Animation Library[Standard]", "Unreal-Godot", "UAL1_Standard.glb")
+TURNTABLE = os.path.join(PACKS, "low_poly_vintage_turntable.glb")
 
 ROOM_W, ROOM_D, ROOM_H = 8.0, 6.0, 3.5
 BACK_Y = ROOM_D / 2
 SLOTS_PER_COMPARTMENT, ROWS, COLS = 8, 4, 3
 WINDOW_Y = 1.2
+CAMERAS = {
+    "main": ((0, -7.2, 1.9), (0, 1.5, 1.35), 30),
+    "left": ((-0.6, -2.6, 1.6), (-3.4, 0.6, 0.85), 32),
+}
+CAMERA = "main"
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -225,14 +236,23 @@ def cutter(o, target, op="DIFFERENCE"):
     return o
 
 
-def megakit(name, loc, coll, rot_z=0.0, scale=1.0):
+def import_gltf(path, coll):
     before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(MEGAKIT, name + ".gltf"))
+    bpy.ops.import_scene.gltf(filepath=path)
     new = [o for o in bpy.data.objects if o not in before]
-    for o in new:
+    for o in list(new):
+        if o.name.startswith("Icosphere"):
+            new.remove(o)
+            bpy.data.objects.remove(o, do_unlink=True)
+            continue
         for c in list(o.users_collection):
             c.objects.unlink(o)
         coll.objects.link(o)
+    return new
+
+
+def megakit(name, loc, coll, rot_z=0.0, scale=1.0):
+    new = import_gltf(os.path.join(MEGAKIT, name + ".gltf"), coll)
     top = [o for o in new if o.parent is None]
     for o in top:
         o.location = loc
@@ -464,7 +484,7 @@ def build_rug(c):
 
 def build_chess_corner(c, lights, chair_rot):
     wood = mat_noise("M_Table", "#5a3a24", "#4a2f1d", 0.55, 5.0)
-    cx, cy = -2.75, -0.55
+    cx, cy = -2.75, -0.85
     cyl("ChessTable_Top", (cx, cy, 0.72), 0.42, 0.04, wood, c, seg=32)
     cyl("ChessTable_Leg", (cx, cy, 0.37), 0.05, 0.68, wood, c, seg=12)
     cyl("ChessTable_Foot", (cx, cy, 0.03), 0.22, 0.06, wood, c, seg=24)
@@ -492,13 +512,134 @@ def build_chess_corner(c, lights, chair_rot):
         sphere(f"Piece{k}_Head", (px, py, base + h * 0.85), 0.008 if kind == "p" else 0.009, m, c, seg=10)
         if kind == "k":
             box(f"Piece{k}_Cross", (px, py, base + h + 0.008), (0.004, 0.004, 0.016), m, c)
-    megakit("Candle_1", (cx + 0.24, cy - 0.22, 0.74), c)
-    flame("Chess_Flame", (cx + 0.24, cy - 0.22, 0.74 + 0.14), c)
-    point_light("L_ChessCandle", (cx + 0.24, cy - 0.22, 0.95), lights, 10, "#ffb066", 0.04, shadow=False)
+    megakit("Candle_1", (cx + 0.3, cy - 0.26, 0.74), c, 0, 0.6)
+    flame("Chess_Flame", (cx + 0.3, cy - 0.26, 0.74 + 0.132 * 0.6 + 0.015), c, 0.8)
+    point_light("L_ChessCandle", (cx + 0.3, cy - 0.26, 0.95), lights, 10, "#ffb066", 0.04, shadow=False)
 
     megakit("Chair_1", (cx - 0.62, cy, 0), c, chair_rot[0])
     megakit("Chair_1", (cx + 0.62, cy, 0), c, chair_rot[1])
-    build_placeholder_woman(c, (cx - 0.62, cy))
+    if os.path.exists(FEMALE) and os.path.exists(UAL):
+        build_woman(c, (cx - 0.66, cy), Vector((1, 0)))
+    else:
+        build_placeholder_woman(c, (cx - 0.62, cy))
+
+
+def build_woman(c, seat, facing, action_name="Sitting_Idle_Loop"):
+    """Quaternius kadın karakteri, Universal Animation Library'deki oturma animasyonuyla."""
+    new = import_gltf(FEMALE, c)
+    arm = next(o for o in new if o.type == "ARMATURE")
+    arm.name = "Woman"
+    if os.path.exists(HAIR):
+        for o in import_gltf(HAIR, c):
+            if o.type == "MESH":
+                o.parent = arm
+                o.matrix_parent_inverse.identity()
+                for mod in o.modifiers:
+                    if mod.type == "ARMATURE":
+                        mod.object = arm
+                o.name = "Woman_Hair"
+            elif o.type == "ARMATURE":
+                bpy.data.objects.remove(o, do_unlink=True)
+    for o in new:
+        if o.type == "MESH":
+            o.name = "Woman_" + o.name
+
+    actions_before = set(bpy.data.actions)
+    tmp = collection("_ual_tmp")
+    for o in import_gltf(UAL, tmp):
+        bpy.data.objects.remove(o, do_unlink=True)
+    bpy.data.collections.remove(tmp)
+    act = None
+    for a in set(bpy.data.actions) - actions_before:
+        if a.name.startswith(action_name) and act is None:
+            act = a
+        else:
+            bpy.data.actions.remove(a)
+    act.use_fake_user = True
+    ad = arm.animation_data_create()
+    ad.action = act
+    if hasattr(ad, "action_slot") and ad.action_slot is None and len(getattr(act, "slots", [])):
+        ad.action_slot = act.slots[0]
+    sc = bpy.context.scene
+    sc.frame_set(1)
+
+    def bone_world(name):
+        bpy.context.view_layer.update()
+        return arm.matrix_world @ arm.pose.bones[name].head
+
+    rig = empty("WomanRig", (0, 0, 0), c, 0.3)
+    arm.parent = rig
+    pelvis = bone_world("pelvis")
+    knees = (bone_world("calf_l") + bone_world("calf_r")) / 2
+    fwd = (knees - pelvis).xy
+    rig.rotation_euler.z = math.atan2(facing.y, facing.x) - math.atan2(fwd.y, fwd.x)
+    pelvis = bone_world("pelvis")
+    print(f"WOMAN pelvis_z={pelvis.z:.3f} head_z={bone_world('Head').z:.3f} fwd={tuple(round(v, 2) for v in fwd)}")
+    rig.location.x += seat[0] - pelvis.x
+    rig.location.y += seat[1] - pelvis.y
+
+    body = next((o for o in arm.children if o.name.startswith("Woman_Superhero")), None)
+    if body:
+        body.data.materials.clear()
+        body.data.materials.append(outfit_material())
+    hair = next((o for o in arm.children if o.name.startswith("Woman_Hair")), None)
+    if hair:
+        hair.data.materials.clear()
+        hair.data.materials.append(mat("M_WomanHair", "#3a2418", 0.6))
+    return arm
+
+
+def outfit_material():
+    """Geçici kıyafet: dinlenme pozundaki (Generated) yüksekliğe göre ten / hırka / tayt / ayakkabı."""
+    m = bpy.data.materials.new("M_WomanOutfit")
+    nt, b = principled(m)
+    b.inputs["Roughness"].default_value = 0.85
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+
+    def step(src, edge):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = "GREATER_THAN"
+        nt.links.new(src, n.inputs[0])
+        n.inputs[1].default_value = edge
+        return n.outputs[0]
+
+    def mix(fac, a, b_):
+        n = nt.nodes.new("ShaderNodeMix")
+        n.data_type = "RGBA"
+        nt.links.new(fac, n.inputs["Factor"])
+        if isinstance(a, tuple):
+            n.inputs["A"].default_value = a
+        else:
+            nt.links.new(a, n.inputs["A"])
+        n.inputs["B"].default_value = b_
+        return n.outputs["Result"]
+
+    side = nt.nodes.new("ShaderNodeMath")
+    side.operation = "SUBTRACT"
+    nt.links.new(sep.outputs[0], side.inputs[0])
+    side.inputs[1].default_value = 0.5
+    absx = nt.nodes.new("ShaderNodeMath")
+    absx.operation = "ABSOLUTE"
+    nt.links.new(side.outputs[0], absx.inputs[0])
+
+    z, ax = sep.outputs[2], absx.outputs[0]
+    narrow = nt.nodes.new("ShaderNodeMath")
+    narrow.operation = "LESS_THAN"
+    nt.links.new(ax, narrow.inputs[0])
+    narrow.inputs[1].default_value = 0.07
+    head = nt.nodes.new("ShaderNodeMath")
+    head.operation = "MULTIPLY"
+    nt.links.new(step(z, 0.85), head.inputs[0])
+    nt.links.new(narrow.outputs[0], head.inputs[1])
+    skin = lin("#e2c0a0")
+    color = mix(step(z, 0.05), lin("#2a1c14"), lin("#262630"))   # ayakkabı -> tayt
+    color = mix(step(z, 0.47), color, lin("#6e2d3a"))             # tayt -> kazak
+    color = mix(head.outputs[0], color, skin)                     # boyun ve baş
+    color = mix(step(ax, 0.42), color, skin)                      # eller
+    nt.links.new(color, b.inputs["Base Color"])
+    return m
 
 
 def build_placeholder_woman(c, seat):
@@ -568,11 +709,29 @@ def build_reading_corner(c, lights):
     limb("Cat_Tail", (cat_x - 0.18, cat_y, 0.06), (cat_x + 0.05, cat_y - 0.17, 0.04), 0.035, fur, c)
 
 
+def build_music_corner(c, lights):
+    """Sol duvarda alçak dolap ve üstünde pikap."""
+    y = 1.95
+    megakit("Cabinet", (-ROOM_W / 2 + 0.2, y, 0), c, -90, 0.85)
+    point_light("L_MusicFill", (-ROOM_W / 2 + 0.9, y, 1.6), lights, 18, "#ffb066", 0.3, shadow=False)
+    if os.path.exists(TURNTABLE):
+        new = import_gltf(TURNTABLE, c)
+        top = next(o for o in new if o.parent is None)
+        top.name = "Turntable"
+        top.location = (-ROOM_W / 2 + 0.2, y + 0.15, 0.85 + 0.09 * 0.12)
+        top.rotation_euler = (0, 0, math.radians(-90))
+        top.scale = (0.12, 0.12, 0.12)
+    sleeve = [mat("M_Sleeve0", "#24344d", 0.7), mat("M_Sleeve1", "#7a2e2e", 0.7), mat("M_Sleeve2", "#c9a27a", 0.7)]
+    for i, m in enumerate(sleeve):
+        box(f"Record_Sleeve{i}", (-ROOM_W / 2 + 0.12 + i * 0.03, y - 0.33, 0.85 + 0.152), (0.012, 0.31, 0.31), m, c,
+            rot=(0, math.radians(-14), 0))
+
+
 def build_lamps(c, lights):
     brass = mat("M_Brass", "#b08a4a", 0.35, metal=0.9)
     bulb = mat("M_Bulb", "#fff1d6", 1.0, "#ffcf8a", 12.0)
     cord = mat("M_Cord", "#1a1410", 0.8)
-    for side, (x, y, sgn) in (("L", (-ROOM_W / 2, 1.35, 1)), ("R", (ROOM_W / 2, 2.35, -1))):
+    for side, (x, y, sgn) in (("L", (-ROOM_W / 2, 1.95, 1)), ("R", (ROOM_W / 2, 2.35, -1))):
         box(f"Sconce{side}_Plate", (x + sgn * 0.015, y, 1.75), (0.03, 0.1, 0.18), brass, c, 0.01)
         limb(f"Sconce{side}_Arm", (x + sgn * 0.02, y, 1.72), (x + sgn * 0.2, y, 1.78), 0.02, brass, c)
         cyl(f"Sconce{side}_Cup", (x + sgn * 0.22, y, 1.8), 0.035, 0.04, brass, c, seg=12, r2=0.05)
@@ -598,8 +757,10 @@ def setup_world_and_camera():
     cam_d = bpy.data.cameras.new("Camera")
     cam_d.lens = 30
     cam = bpy.data.objects.new("Camera", cam_d)
-    cam.location = (0, -7.2, 1.9)
-    cam.rotation_euler = (Vector((0, 1.5, 1.35)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    loc, target, lens = CAMERAS[CAMERA]
+    cam_d.lens = lens
+    cam.location = loc
+    cam.rotation_euler = (Vector(target) - cam.location).to_track_quat("-Z", "Y").to_euler()
     sc.collection.objects.link(cam)
     sc.camera = cam
 
@@ -620,8 +781,10 @@ def setup_world_and_camera():
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    global CAMERA
     out_name = argv[0] if argv else "graybox_v1"
-    chair_rot = (float(argv[1]), float(argv[2])) if len(argv) > 2 else (-90.0, 90.0)
+    CAMERA = argv[1] if len(argv) > 1 else "main"
+    chair_rot = (-90.0, 90.0)
 
     reset()
     room = collection("Room")
@@ -641,7 +804,7 @@ def main():
     build_rug(props)
     build_chess_corner(props, lights, chair_rot)
     for o in list(props.objects):
-        if o.name.startswith("Woman_"):
+        if o.name.startswith("Woman_") and o.parent is None and o.type == "MESH" and not os.path.exists(FEMALE):
             props.objects.unlink(o)
             temp.objects.link(o)
     build_reading_corner(props, lights)
@@ -650,6 +813,7 @@ def main():
             props.objects.unlink(o)
             temp.objects.link(o)
     build_lamps(props, lights)
+    build_music_corner(props, lights)
     area_light("L_Moon", (ROOM_W / 2 + 1.2, WINDOW_Y, 3.3), (2.0, 0.6, 0.0), lights, 260, "#9fb4ff", 1.4)
     area_light("L_Fill", (0, -5.5, 3.2), (0, 1.5, 1.0), lights, 50, "#9fb0e0", 4.0)
     setup_world_and_camera()
