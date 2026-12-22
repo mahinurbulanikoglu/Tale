@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import ProtectedRoute from './auth/ProtectedRoute'
 import Layout from './components/Layout'
@@ -12,10 +13,22 @@ import NotFound from './pages/NotFound'
 import Register from './pages/Register'
 import SearchResults from './pages/SearchResults'
 
+const MyLibrary = lazy(() => import('./pages/MyLibrary'))
+
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route element={<ProtectedRoute />}>
+        <Route
+          path="/my-library"
+          element={
+            <Suspense fallback={<div className="h-dvh bg-foreground" />}>
+              <MyLibrary />
+            </Suspense>
+          }
+        />
+      </Route>
 
       <Route element={<Layout />}>
         <Route path="/library" element={<Library />} />

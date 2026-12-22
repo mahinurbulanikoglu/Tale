@@ -40,6 +40,9 @@ function Navbar({ variant = 'default' }: NavbarProps) {
         <NavLink to="/my-books" className={navClass}>
           My Books
         </NavLink>
+        <NavLink to="/my-library" className={navClass}>
+          My Library
+        </NavLink>
 
         {user ? (
           <UserMenu userName={user.userName} overlay={overlay} />
