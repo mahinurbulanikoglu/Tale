@@ -5,8 +5,12 @@ export function spineColorAt(index: number) {
   return SPINE_COLORS[index % SPINE_COLORS.length]
 }
 
-export function spineColorFor(text: string) {
+export function spineIndexFor(text: string) {
   let sum = 0
   for (const char of text) sum += char.charCodeAt(0)
-  return spineColorAt(sum)
+  return sum % SPINE_COLORS.length
+}
+
+export function spineColorFor(text: string) {
+  return spineColorAt(spineIndexFor(text))
 }

@@ -18,3 +18,15 @@ export const VIEW_LIMITS = {
   azimuth: 0.14,
   polar: 0.08,
 }
+
+// Raf kitapları ışıksız çizilir; yüz başına sabit gölge oranı bake edilmiş odayla uyum sağlar.
+// Eksenler slot boşluğunun yerel ekseni: x kalınlık, y yükseklik, +z odaya bakan sırt.
+export const SHELF_BOOKS = {
+  shade: 0.7,
+  faces: { side: 0.55, top: 0.8, bottom: 0.3, spine: 1, back: 0.3 },
+  thickness: [0.6, 0.85] as const, // slot genişliğinin oranı
+  height: [0.27, 0.36] as const,
+  depth: [0.22, 0.27] as const,
+  frontOffset: 0.02,
+  freshMs: 3200,
+}

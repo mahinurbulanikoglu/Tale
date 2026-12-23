@@ -59,3 +59,21 @@ export interface PagedResult<T> {
   pageSize: number
   hasMore: boolean
 }
+
+export interface ShelfPlacement {
+  id: number
+  slotIndex: number
+  bookListItemId: number
+  book: ListBook
+}
+
+export interface PendingShelfBook {
+  bookListItemId: number
+  book: ListBook
+}
+
+export interface Shelf {
+  year: number
+  placed: ShelfPlacement[]
+  pending: PendingShelfBook[] // o yıl Read'e eklenip henüz rafa konmamış kitaplar
+}

@@ -18,6 +18,13 @@ const TRANSLATIONS: Record<string, string> = {
   'Bu kitap zaten listede': 'This book is already in this list.',
   'Kitap bu listede değil': "This book isn't in this list.",
 
+  'Geçersiz yıl': "This year isn't available.",
+  'Geçersiz raf yeri': "This shelf spot doesn't exist.",
+  'Yalnızca Read listesindeki kitaplar rafa konabilir': 'Only books in your Read list can go on the shelf.',
+  'Bu kitap zaten rafta': 'This book is already on the shelf.',
+  'Bu raf yeri dolu': 'That shelf spot was just taken. Please try again.',
+  'Raf kaydı bulunamadı': "We couldn't find this book on your shelf.",
+
   'Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar dene': 'Something went wrong. Please try again.',
 }
 

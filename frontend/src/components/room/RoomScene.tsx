@@ -1,6 +1,6 @@
 import { OrbitControls, PerspectiveCamera, useAnimations, useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef } from 'react'
 import { type Group, type Object3D, PerspectiveCamera as ThreeCamera, Vector3 } from 'three'
 import { CHARACTER_LIGHTS, ROOM_URL, VIEW_LIMITS, WOMAN_URL } from './sceneConfig'
 
@@ -78,7 +78,7 @@ function CameraRig() {
   )
 }
 
-function RoomScene() {
+function RoomScene({ children }: { children?: ReactNode }) {
   const { ambient, candle, fire } = CHARACTER_LIGHTS
   return (
     <>
@@ -88,6 +88,7 @@ function RoomScene() {
       <pointLight color={fire.color} intensity={fire.intensity} position={fire.position} decay={2} />
       <Room />
       <Woman />
+      {children}
     </>
   )
 }
